@@ -3,24 +3,339 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#17131d">
-<title>昭昭的情绪盒子</title>
+<meta name="theme-color" content="#f0eddf">
+<title>诡秘的情绪盒子</title>
 <style>
-:root{color-scheme:dark;--bg:#17131d;--text:#fbf1eb;--muted:#c5b3be;--gold:#e7bda0;--rose:#f3c2c2;--line:#ffffff20;--serif:"Songti SC","Noto Serif CJK SC","SimSun",serif;--sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans CJK SC","Microsoft Yahei",sans-serif}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 var(--sans);overflow-x:hidden}button,input,textarea,select{font:inherit}button{cursor:pointer;color:inherit}button,a,input,textarea,select{-webkit-tap-highlight-color:transparent}button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid var(--rose);outline-offset:4px}button:disabled{cursor:default;opacity:.53}button,a{touch-action:manipulation}a{color:inherit;text-decoration:none}[hidden]{display:none!important}
-.wrap{width:min(1160px,calc(100% - 88px));margin-inline:auto}.top{height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px;border-bottom:1px solid var(--line);position:relative;z-index:1}.brand{display:inline-flex;align-items:center;gap:12px;font-family:var(--serif);font-size:1.12rem;letter-spacing:.07em}.brand i{display:grid;place-items:center;width:33px;height:33px;border-radius:50%;border:1px solid #e8bb9b65;color:var(--gold);font:1.22rem var(--serif)}.nav{display:flex;gap:9px}.ghost,.action,.pill,.link-button{border:1px solid var(--line);background:#ffffff07;border-radius:999px;padding:9px 16px;min-height:42px;white-space:nowrap;font-size:.9rem;transition:background .2s,border-color .2s,transform .2s}.ghost:hover,.pill:hover,.link-button:hover{background:#fff1;border-color:#e7bda078}.action{display:inline-flex;align-items:center;justify-content:center;gap:9px;background:#edc4b4;color:#32202a;border-color:transparent;font-weight:650;padding:11px 21px}.action:hover{background:#ffdac9;transform:translateY(-2px)}.ghost span{color:var(--gold)}.hero{position:relative;isolation:isolate;background:radial-gradient(ellipse at 75% 38%,#3a325b 0%,#251f37 43%,#19151f 75%);overflow:hidden}.hero::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.28;background:radial-gradient(1px 1px at 15% 18%,#fff 85%,transparent),radial-gradient(1px 1px at 81% 40%,#ffd6ad 85%,transparent),radial-gradient(1px 1px at 48% 67%,#ffe3cb 85%,transparent);background-size:173px 199px,239px 167px,281px 207px;mask-image:linear-gradient(#000 60%,transparent)}.hero-inner{min-height:566px;display:grid;grid-template-columns:1fr 1.05fr;align-items:center;padding-block:40px 51px}.hero-copy{position:relative;z-index:1}.eyebrow{color:var(--gold);font-size:.88rem;letter-spacing:.17em;margin:0 0 20px;display:flex;align-items:center;gap:11px}.eyebrow::before{content:"";width:27px;height:1px;background:currentColor;opacity:.65}.hero h1{font:500 clamp(2.7rem,6vw,5.5rem)/1.19 var(--serif);letter-spacing:.05em;margin:0 0 23px}.hero h1 em{font-style:normal;color:#f2cec6}.intro{color:#dac8d0;margin:0 0 27px;line-height:1.85}.cta-row{display:flex;gap:11px;flex-wrap:wrap}.art{display:grid;justify-items:center;min-width:0;position:relative}.starglobe{display:block;aspect-ratio:1.18;width:100%;max-width:572px;position:relative;background:none;border:0;padding:0;border-radius:50%;cursor:pointer}.starglobe canvas{width:100%;height:100%;display:block;pointer-events:none}.star-caption{display:flex;align-items:center;justify-content:center;gap:12px;color:#e7c6be;font-size:.86rem;letter-spacing:.12em;margin-top:-4px;text-align:center;line-height:1.5;min-height:24px;max-width:90%}.star-caption::before,.star-caption::after{content:"";width:18px;height:1px;background:#dcae9460;flex-shrink:0}.panel{padding-block:58px 64px;border-top:1px solid var(--line);scroll-margin-top:15px}.section-head{display:flex;justify-content:space-between;gap:16px;align-items:end;margin-bottom:22px}.section-head h2{font:500 clamp(1.75rem,3.4vw,2.75rem)/1.33 var(--serif);letter-spacing:.055em;margin:0 0 9px}.section-head p{margin:0;color:var(--muted)}.filters{display:flex;flex-wrap:wrap;gap:9px;margin-bottom:20px}.pill{min-height:40px;color:var(--muted);padding:7px 15px}.pill[aria-pressed="true"]{color:#301d28;background:#e7b8bc;border-color:#e7b8bc;font-weight:650}.mood-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:11px}.mood{--tint:#f0b6bc;min-width:0;min-height:104px;display:grid;align-content:center;text-align:left;justify-items:start;gap:5px;padding:12px 15px;border:1px solid var(--line);border-radius:12px;background:radial-gradient(ellipse at 92% 0%,color-mix(in srgb,var(--tint) 10%,transparent),transparent 80%),#211b2e;transition:transform .2s,border-color .2s,background .2s}.mood:hover{transform:translateY(-3px);border-color:var(--tint);background-color:#302332}.mood b{font-size:1rem;font-weight:550}.mood-icon{color:var(--tint);font:1.28rem/1 var(--serif)}.quiet{background:radial-gradient(ellipse at 8% 50%,#38263080,transparent 70%),#1c1722}.tool-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}.tool-card{background:#ffffff06;border:1px solid var(--line);border-radius:16px;min-height:151px;text-align:left;padding:20px;display:grid;align-content:start;gap:6px;transition:background .2s,border-color .2s}.tool-card:hover{background:#ebc19c18;border-color:#f6c0b26d}.tool-card i{color:#e8b8a7;font:1.6rem/1.2 var(--serif);height:31px}.tool-card b{font:500 1.22rem/1.4 var(--serif);letter-spacing:.035em}.tool-card small{font-size:.9rem;color:var(--muted)}.foot{display:flex;justify-content:space-between;gap:16px;align-items:center;padding-block:23px;color:var(--muted);font-size:.9rem}.foot strong{color:#e7c7bf;font-weight:400}
-dialog{padding:0;border:1px solid #e7bda063;border-radius:22px;color:var(--text);width:min(570px,calc(100% - 24px));max-height:min(86vh,790px);overflow:auto;background:radial-gradient(ellipse at 90% 0%,#4a2d3e 0%,#2c202f 48%,#231c2a 100%);box-shadow:0 30px 125px #07060bc7}dialog::backdrop{background:#100c16c7;backdrop-filter:blur(5px)}.modal-inner{padding:30px 29px 28px}.close{position:absolute;right:13px;top:12px;display:grid;place-items:center;width:43px;height:43px;border-radius:50%;border:1px solid var(--line);background:#281d2bac;font-size:1.45rem;z-index:1}.close:hover{background:#604152}.modal-head{color:var(--gold);font-size:.85rem;letter-spacing:.13em;margin:0 35px 4px 0}.modal-inner h2{font:500 clamp(1.55rem,5vw,2.18rem)/1.3 var(--serif);margin:0 35px 13px 0;letter-spacing:.045em}.modal-inner p{margin:0 0 16px}.muted{color:var(--muted)}.letter{padding:24px 19px;margin:20px 0 15px;border-radius:12px;border:1px solid #e7bda03d;color:#ffece5;background:#140f164a;white-space:pre-line;overflow-wrap:anywhere;font:500 clamp(1rem,3.7vw,1.23rem)/1.95 var(--serif)}.modal-actions{display:flex;flex-wrap:wrap;gap:9px;align-items:center;margin-top:17px}.modal-actions button{min-height:43px}.toast{position:fixed;left:50%;bottom:max(20px,env(safe-area-inset-bottom));transform:translateX(-50%);border:1px solid #eac4ac66;border-radius:30px;background:#332336;color:#fff3e9;padding:10px 16px;max-width:calc(100% - 25px);z-index:3;text-align:center;box-shadow:0 8px 26px #08050a8c}.stack{display:grid;gap:10px}.entry{border:1px solid var(--line);border-radius:12px;background:#150f1938;padding:13px 14px}.entry b{color:#f4c8b5}.entry p{white-space:pre-wrap;overflow-wrap:anywhere;margin:7px 0 8px}.entry time{display:block;color:var(--muted);font-size:.85rem}.entry button{margin-top:6px}.area{width:100%;border:1px solid #ffffff33;background:#19121d;color:var(--text);padding:10px 12px;border-radius:10px;min-height:92px;resize:vertical}select{width:100%;border:1px solid #ffffff33;background:#201725;color:var(--text);padding:10px 12px;border-radius:10px;min-height:44px}input[type=range]{width:100%;accent-color:#e9b9bc}.field{display:grid;gap:6px;margin:14px 0}.field span{color:#f0d8d1}.subhead{font:500 1.24rem/1.4 var(--serif);margin:22px 0 11px}.exercise{text-align:center}.breath-track{height:191px;display:grid;place-items:center}.halo{width:110px;height:110px;border-radius:50%;display:grid;place-items:center;text-align:center;background:radial-gradient(circle at 42% 34%,#f0b7b95c,#c681ac30 70%);border:1px solid #ebbecba0;box-shadow:0 0 36px #f5a1cf4a;transform:scale(.84);transition:transform 1s ease;color:#fff4ed;font-size:1rem}.breath-track[data-phase="in"] .halo{transform:scale(1.42);transition-duration:4s}.breath-track[data-phase="out"] .halo{transform:scale(.84);transition-duration:6s}.exercise .modal-actions{justify-content:center}.hug-orb{width:138px;height:138px;display:grid;place-items:center;border:1px solid #e6b4a474;border-radius:50%;background:radial-gradient(circle at 31% 24%,#af637b,#68384e 60%,#382132);box-shadow:0 0 45px #ff94a95c;color:#ffebdf;font:4rem var(--serif);margin:26px auto;transition:transform .3s}.hug-orb:hover{transform:scale(1.05)}.hug-orb.pop{animation:pop .65s ease}@keyframes pop{45%{transform:scale(1.2);box-shadow:0 0 72px #f6a1c290}}.released{animation:release .75s ease both}@keyframes release{to{opacity:0;transform:translateY(-22px) scale(.97)}}.quiet .section-head{margin-bottom:23px}
-@media(max-width:940px){.mood-grid{grid-template-columns:repeat(5,minmax(0,1fr))}.hero-inner{min-height:480px}.wrap{width:calc(100% - 56px)}}
-@media(max-width:700px){.hero-inner{grid-template-columns:1fr;min-height:0;padding-block:39px 36px;gap:23px}.hero-copy h1{font-size:clamp(2.6rem,9vw,4.6rem)}.art{max-width:460px;width:100%;justify-self:center}.starglobe{aspect-ratio:1.27}.mood-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.tool-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.panel{padding-block:41px}.wrap{width:calc(100% - 40px)}}
-@media(max-width:410px){.top{height:63px;gap:7px}.brand{font-size:.96rem;gap:7px;letter-spacing:.025em}.brand i{width:26px;height:26px;font-size:1rem}.nav{gap:5px}.nav .ghost{padding:6px 8px;font-size:.82rem;min-height:37px}.mood-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.mood{min-height:78px;padding:9px 10px}.tool-card{padding:14px;min-height:126px}.wrap{width:calc(100% - 32px)}.modal-inner{padding:25px 17px 21px}.foot{flex-wrap:wrap}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+:root {
+  color-scheme: light;
+  --background: #faf6ed;
+  --paper: #fffdf5;
+  --ink: #292d23;
+  --muted: #575c4e;
+  --green: #344b36;
+  --sage: #dbe4ce;
+  --line: #c9c7b4;
+  --serif: "Songti SC", "Noto Serif CJK SC", SimSun, serif;
+  --sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  color: var(--ink);
+  font: 16px/1.65 var(--sans);
+  background: var(--background) radial-gradient(#5f4d2814 .75px, transparent 1px) 0 0 / 9px 9px;
+}
+button, input, select, textarea { font: inherit; }
+button, a { color: inherit; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+button { cursor: pointer; }
+button:disabled { opacity: .48; cursor: default; }
+:focus-visible { outline: 2px solid #913c23; outline-offset: 4px; }
+a { text-decoration: none; }
+[hidden] { display: none !important; }
+.wrap { width: min(1090px, calc(100% - 64px)); margin-inline: auto; }
+.hero {
+  position: relative;
+  background-color: #f0eddf;
+  background-image: linear-gradient(#66744f15 1px, transparent 1px), linear-gradient(90deg, #66744f15 1px, transparent 1px);
+  background-size: 29px 29px;
+  border-bottom: 1px solid var(--line);
+}
+.top {
+  min-height: 70px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  border-bottom: 1px solid var(--line);
+}
+.brand { display: flex; align-items: center; gap: 10px; font: 700 1rem var(--serif); }
+.brand i {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--green);
+  color: #fffdf5;
+  font: normal 1.27rem var(--serif);
+}
+.nav, .cta-row, .filters, .modal-actions { display: flex; flex-wrap: wrap; gap: 9px; }
+.nav { flex-wrap: nowrap; }
+.ghost, .action, .pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 8px 17px;
+  border: 1px solid #959684;
+  border-radius: 6px;
+  background: #fffdf1;
+  font-size: .92rem;
+  white-space: nowrap;
+}
+.ghost:hover, .pill:hover { background: #ecefe1; }
+.action {
+  background: var(--green);
+  color: #fffef8;
+  border-color: var(--green);
+  font-weight: 650;
+}
+.action:hover { background: #263b2a; }
+.hero-inner {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  align-items: center;
+  gap: clamp(28px, 7vw, 95px);
+  padding-block: 58px 70px;
+}
+.eyebrow {
+  margin: 0 0 20px;
+  width: fit-content;
+  color: #4f5d42;
+  font-size: .92rem;
+  letter-spacing: .1em;
+  border-bottom: 1px solid #98a386;
+  padding-bottom: 4px;
+}
+.hero h1 {
+  margin: 0 0 22px;
+  font: 800 clamp(2.5rem, 6vw, 5rem)/1.15 var(--serif);
+  letter-spacing: -.025em;
+}
+.hero h1 em { color: var(--green); font-style: normal; }
+.intro { color: var(--muted); margin: 0 0 25px; }
+.art {
+  min-width: 0;
+  max-width: 417px;
+  width: 100%;
+  justify-self: center;
+  transform: rotate(3deg);
+  position: relative;
+  padding: 16px 16px 15px;
+  background: #fffdf5;
+  border: 1px solid #d4c9b3;
+  box-shadow: 7px 9px 0 #64755422, 0 12px 28px #39382822;
+}
+.art::before {
+  content: "";
+  width: 108px;
+  height: 29px;
+  position: absolute;
+  top: -13px;
+  left: calc(50% - 54px);
+  transform: rotate(-8deg);
+  background: repeating-linear-gradient(45deg, #d9aa638c 0 5px, #e7be7b91 5px 10px);
+  z-index: 1;
+  pointer-events: none;
+}
+.starglobe {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1.3;
+  border: 0;
+  padding: 0;
+  background: radial-gradient(ellipse at 48% 45%, #e6e7d1, #becba9 76%);
+  overflow: hidden;
+}
+.starglobe:hover { background: radial-gradient(ellipse at 48% 45%, #eff0db, #cbd9b7 76%); }
+.starglobe canvas { display: block; width: 100%; height: 100%; pointer-events: none; }
+.star-caption { text-align: center; color: #46553c; padding-top: 10px; font: 600 .95rem/1.5 var(--serif); }
+.panel { padding-block: 54px 62px; scroll-margin-top: 12px; }
+.section-head { margin-bottom: 22px; }
+.section-head h2 { margin: 0 0 6px; font: 750 clamp(1.62rem, 3.6vw, 2.65rem)/1.3 var(--serif); }
+.section-head p { color: var(--muted); margin: 0; }
+.filters { margin-bottom: 20px; }
+.pill { min-height: 40px; border-radius: 999px; padding: 6px 14px; }
+.pill[aria-pressed="true"] { border-color: var(--green); background: var(--sage); color: #293d2c; font-weight: 700; }
+.mood-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 11px; }
+.mood {
+  --tint: #e9d0a6;
+  position: relative;
+  display: grid;
+  justify-items: start;
+  align-content: end;
+  gap: 5px;
+  min-width: 0;
+  min-height: 104px;
+  padding: 15px 13px 12px;
+  text-align: left;
+  border: 1px solid #c3beac;
+  border-radius: 3px 3px 12px 3px;
+  background: linear-gradient(155deg, color-mix(in srgb, var(--tint) 35%, #fffdf5), #fffdf5 75%);
+  box-shadow: 2px 3px 0 #564e3513;
+  transition: transform .18s, border-color .18s, box-shadow .18s;
+}
+.mood::after {
+  content: "";
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 22px;
+  height: 7px;
+  background: var(--tint);
+  border-radius: 1px;
+  transform: rotate(7deg);
+}
+.mood:hover { transform: translateY(-3px); border-color: #82816c; box-shadow: 2px 6px 0 #564e3520; }
+.mood b { font-size: .96rem; line-height: 1.35; overflow-wrap: anywhere; }
+.mood-icon { color: #4c563d; font: 1.5rem/1 var(--serif); }
+.quiet { background: #e8ecde; border-block: 1px solid #bdc8b1; }
+.tool-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+.tool-card {
+  min-height: 150px;
+  display: grid;
+  align-content: start;
+  gap: 6px;
+  padding: 18px;
+  border: 1px solid #adbba2;
+  border-radius: 8px;
+  background: #f5f6e9;
+  text-align: left;
+}
+.tool-card:hover { background: #fffef5; border-color: #7f9275; }
+.tool-card i { color: #3b593d; font: normal 1.55rem/1.1 var(--serif); }
+.tool-card b { font: 700 1.17rem/1.35 var(--serif); }
+.tool-card small, .foot { color: var(--muted); font-size: .9rem; }
+.foot { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px 20px; padding-block: 24px; }
+.foot strong { color: var(--green); }
+dialog {
+  width: min(560px, calc(100% - 24px));
+  max-height: min(85vh, 760px);
+  padding: 0;
+  border: 1px solid #a7a08a;
+  border-radius: 10px;
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 6px 8px 0 #f2ebd75c, 0 24px 80px #25261970;
+}
+dialog::backdrop { background: #2b322abf; backdrop-filter: blur(3px); }
+.modal-inner { padding: 28px; }
+.close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid #adb29c;
+  background: #f1f3e7;
+  font-size: 1.45rem;
+}
+.close:hover { background: var(--sage); }
+.modal-head { margin: 0 45px 4px 0; color: var(--green); font-size: .87rem; letter-spacing: .08em; }
+.modal-inner h2 { margin: 0 40px 12px 0; font: 750 clamp(1.45rem, 5vw, 2.1rem)/1.25 var(--serif); }
+.muted, .entry time { color: var(--muted); }
+.letter {
+  padding: 23px 19px;
+  margin: 18px 0 15px;
+  border: 1px solid #d2c6a2;
+  border-radius: 3px 10px 3px 3px;
+  background: repeating-linear-gradient(transparent 0 29px, #8f7d4b1c 29px 30px), #f7eed3;
+  box-shadow: 3px 4px 0 #62553016;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+  font: 600 clamp(1.02rem, 3.7vw, 1.22rem)/1.85 var(--serif);
+}
+.modal-actions { margin-top: 16px; align-items: center; }
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: max(18px, env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  max-width: calc(100% - 25px);
+  padding: 8px 15px;
+  border-radius: 6px;
+  color: #fffef6;
+  background: var(--green);
+  z-index: 3;
+  text-align: center;
+}
+.stack { display: grid; gap: 10px; }
+.entry { padding: 12px; border: 1px solid var(--line); background: #f8f5e9; border-radius: 6px; }
+.entry p { white-space: pre-wrap; overflow-wrap: anywhere; }
+.entry time { display: block; font-size: .85rem; }
+.entry button { margin-top: 8px; margin-right: 5px; }
+.area, select {
+  border: 1px solid #9d9e89;
+  background: #fffef8;
+  color: var(--ink);
+  border-radius: 5px;
+  padding: 9px 11px;
+  width: 100%;
+  min-height: 44px;
+}
+.area { min-height: 92px; resize: vertical; }
+.field { display: grid; gap: 5px; margin: 13px 0; }
+input[type="range"] { width: 100%; accent-color: var(--green); }
+.subhead { font: 700 1.2rem var(--serif); margin: 22px 0 10px; }
+.exercise { text-align: center; }
+.exercise .modal-actions { justify-content: center; }
+.breath-track { height: 185px; display: grid; place-items: center; }
+.halo {
+  width: 105px;
+  height: 105px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  border: 1px solid #91a583;
+  background: #dce9d0;
+  color: #2d4d36;
+  box-shadow: 0 0 36px #64976d45;
+  transform: scale(.86);
+  transition: transform 1s ease;
+}
+.breath-track[data-phase="in"] .halo { transform: scale(1.4); transition-duration: 4s; }
+.breath-track[data-phase="out"] .halo { transform: scale(.86); transition-duration: 6s; }
+.hug-orb {
+  width: 120px;
+  height: 120px;
+  margin: 18px auto;
+  border: 1px solid #af8764;
+  border-radius: 50%;
+  background: #f3dabb;
+  color: #633b2d;
+  font: 3.6rem var(--serif);
+}
+.hug-orb.pop { animation: pop .65s ease; }
+@keyframes pop { 45% { transform: scale(1.2); background: #edc8a4; } }
+.released { animation: release .75s ease both; }
+@keyframes release { to { opacity: 0; transform: translateY(-22px) scale(.97); } }
+@media (max-width: 800px) {
+  .hero-inner { gap: 35px; }
+  .mood-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .tool-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 580px) {
+  .wrap { width: calc(100% - 36px); }
+  .top { min-height: 62px; gap: 8px; }
+  .brand { gap: 6px; font-size: .91rem; }
+  .brand i { width: 26px; height: 26px; }
+  .nav { gap: 5px; }
+  .nav .ghost { min-height: 40px; font-size: .85rem; padding-inline: 8px; }
+  .hero-inner { grid-template-columns: 1fr; gap: 34px; padding-block: 34px 42px; }
+  .hero h1 { font-size: clamp(2.75rem, 12vw, 4rem); }
+  .art { max-width: min(360px, 92%); padding: 11px 11px 13px; }
+  .starglobe { aspect-ratio: 1.48; }
+  .panel { padding-block: 38px 44px; }
+  .mood-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; }
+  .mood { min-height: 90px; padding: 11px 10px; }
+  .tool-card { min-height: 125px; padding: 13px; }
+  .modal-inner { padding: 23px 17px 20px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}
 </style>
 </head>
 <body>
 <main>
 <div class="hero">
 <header class="wrap top">
-<a class="brand" href="#" aria-label="昭昭的情绪盒子 首页"><i aria-hidden="true">✧</i><span>昭昭的情绪盒子</span></a>
+<a class="brand" href="#" aria-label="诡秘的情绪盒子 首页"><i aria-hidden="true">✧</i><span>诡秘的情绪盒子</span></a>
 <nav class="nav" aria-label="盒子设置">
 <button class="ghost" id="sound" aria-pressed="false">音效关</button>
 <button class="ghost" id="saved">收藏 <span id="saved-count">0</span></button>
@@ -28,20 +343,20 @@ dialog{padding:0;border:1px solid #e7bda063;border-radius:22px;color:var(--text)
 </header>
 <div class="wrap hero-inner">
 <div class="hero-copy">
-<p class="eyebrow">Kk 写给昭昭</p>
-<h1>昭昭的<br><em>情绪盒子</em></h1>
-<p class="intro">有好消息就来找我击掌<br>碰到糟心事 也可以在这里歇一会儿</p>
+<p class="eyebrow">Kk 给诡秘留的纸条</p>
+<h1>诡秘的<br><em>情绪盒子</em></h1>
+<p class="intro"><strong>诡秘要幸福！要开心！要快乐！</strong><br>今天要是有点烦，先来拆张纸条。</p>
 <div class="cta-row"><a href="#moods" class="action">选一个心情</a><button id="random" class="ghost">随机拆封</button></div>
 </div>
 <div class="art">
 <button class="starglobe" id="light" aria-label="点亮一颗星星"><canvas id="sky" aria-hidden="true"></canvas></button>
-<div id="star-caption" class="star-caption" aria-live="polite">碰一下  留一颗星</div>
+<div id="star-caption" class="star-caption" aria-live="polite">戳一下，给今天留颗星</div>
 </div>
 </div>
 </div>
 <section class="panel" id="moods" aria-labelledby="moods-title">
 <div class="wrap">
-<header class="section-head"><div><h2 id="moods-title">昭昭现在是什么心情</h2><p>选一个最像此刻的你  我给它留了几张纸条</p></div></header>
+<header class="section-head"><div><h2 id="moods-title">诡秘，今天感觉怎么样？</h2><p>挑一个心情，拆张纸条看看。</p></div></header>
 <div class="filters" id="filters" aria-label="按心情筛选"></div>
 <div class="mood-grid" id="mood-grid"></div>
 </div>
@@ -50,7 +365,7 @@ dialog{padding:0;border:1px solid #e7bda063;border-radius:22px;color:var(--text)
 <div class="wrap">
 <header class="section-head"><div><h2 id="quiet-title">在这里歇一会儿</h2><p>想做什么就点开  只待一会儿也可以</p></div></header>
 <div class="tool-grid">
-<button class="tool-card" id="hug"><i aria-hidden="true">♡</i><b>给昭昭一个抱抱</b><small>点一下 抱抱就送到</small></button>
+<button class="tool-card" id="hug"><i aria-hidden="true">♡</i><b>领一个朋友抱抱</b><small>点一下 抱抱就送到</small></button>
 <button class="tool-card" id="breathe"><i aria-hidden="true">◉</i><b>一起慢慢呼吸</b><small>跟着月光做三轮呼吸</small></button>
 <button class="tool-card" id="release"><i aria-hidden="true">✦</i><b>放下一件烦恼</b><small>写给自己看  然后把它放走</small></button>
 <button class="tool-card" id="journal"><i aria-hidden="true">▤</i><b>心情日记</b><small>记下今天  回头慢慢看</small></button>
@@ -58,7 +373,7 @@ dialog{padding:0;border:1px solid #e7bda063;border-radius:22px;color:var(--text)
 </div>
 </section>
 </main>
-<footer class="wrap foot"><strong>今天过得怎么样  有空就讲给我听</strong><span>你的朋友 Kk ✧</span></footer>
+<footer class="wrap foot"><strong>诡秘，你也会幸福的。</strong><span>你的朋友 Kk ✧</span></footer>
 <dialog id="modal" aria-labelledby="modal-title"><button class="close" id="close" aria-label="关闭" autofocus>×</button><div id="modal-inner" class="modal-inner"></div></dialog>
 <div id="toast" class="toast" role="status" hidden></div>
 <script>
@@ -70,16 +385,16 @@ const moods = [
     "group": "亮晶晶",
     "icon": "✧",
     "notes": [
-      "昭昭，先隔着屏幕击个掌！是什么好事？我要听有细节的版本。",
+      "诡秘，先隔空击个掌！好事从头讲，尤其是你笑到讲不清的那段。",
       "看到好看的云、喝到好喝的东西都算。开心没有起步价。",
-      "趁还记得，给今天的好事取个名字。下次见面我想听完整版。",
-      "今天的快乐请你自己先吃最大的一口，剩一点讲给我听就够了。",
-      "笑到打不出字也没关系。发三个哈，我负责脑补剩下的。",
+      "这件好事先登记到《诡秘快乐档案》。下次见面我要听带表情的版本。",
+      "今天的快乐请吃最大一口。友情提示：我的分红是听你讲一遍。",
+      "笑到打不出字就先发三个哈，我会按比例换算成三分钟大笑。",
       "如果今天有一秒让你觉得活着真好，把它记下来。这个瞬间值得留着。",
       "去放一首让你想跟着走路的歌吧。给今天加个片尾曲。",
-      "要是有人问有什么可高兴的，就说我乐意。Kk 在旁边点头。",
-      "给刚才咧嘴笑的昭昭拍张照吧。糊一点也可以，快乐很清楚。",
-      "你开心我就跟着开心了一下。这个朋友当得挺划算。"
+      "有人问有什么可高兴的？请转告对方，诡秘今天高兴得有理有据，证据就是嘴角。",
+      "给刚才咧嘴笑的诡秘拍张照吧。糊一点也可以，快乐很清楚。",
+      "你开心，我也跟着开心。这种好事很适合在朋友之间传来传去，记得传给我。"
     ]
   },
   {
@@ -88,16 +403,16 @@ const moods = [
     "group": "亮晶晶",
     "icon": "✷",
     "notes": [
-      "昭昭，你真的做到了。先别翻到下一页，停一下听我鼓个掌。",
+      "诡秘，成了！我已经开始鼓掌了，旁边的人问我鼓什么，我说我朋友很厉害。",
       "把「总算做完了」改成「我做到了」读一遍。听起来是不是更像你应得的？",
-      "庆祝可以小到买个平时舍不得加的配料。今天那一份算你的奖杯。",
+      "建议给自己加个平时舍不得点的配料。加珍珠也算颁奖，我当颁奖嘉宾。",
       "我想听哪个环节最想放弃，以及你最后怎么把它做完的。",
       "先记住这一刻。下次又觉得自己肯定不行，就把今天翻给自己看。",
-      "今天可以把这件事讲两遍。第一次讲结果，第二次讲你当时多想尖叫。",
+      "这件事至少讲两遍。第一遍讲你做了什么，第二遍讲你有多厉害。我都听。",
       "如果别人只看见结果，记得给一路收拾烂摊子的自己也鼓个掌。",
-      "今天的待办清单可以加一项「夸昭昭」。我已经勾上了。",
+      "今天待办新增一条「夸诡秘」。本人已经完成，诡秘也记得勾选。",
       "完成以后觉得空空的也很正常。忙了那么久，身体可能还在等下一个指令。",
-      "昭昭，今晚把庆祝留得长一点。下一件事可以晚十分钟再来。"
+      "今天就让成就感多坐十分钟，下一个待办已经在门口了，告诉它先排队。"
     ]
   },
   {
@@ -106,16 +421,16 @@ const moods = [
     "group": "亮晶晶",
     "icon": "✦",
     "notes": [
-      "昭昭来领今天的夸奖。你愿意告诉别人你也想被鼓励，这件事就很可爱。",
+      "诡秘来领夸奖啦。凭你的名字就可以领，今天配额不限。",
       "我想夸夸还在学、还在试的你。第一次做也能有自己的办法。",
-      "今天照顾好自己的昭昭跟完成大事的昭昭一样值得鼓掌。",
+      "今天有好好吃饭、有让自己休息、有从被窝里出来，哪条对上都给你鼓掌。全中可以加一份薯条。",
       "你认真挑一句合适的话回朋友的样子，值得被回赠同样的认真。",
       "你能察觉自己什么时候需要休息，这比多撑半小时有用多了。",
       "愿意承认自己也会慌的人很诚实。你可以带着这点慌继续做事。",
       "把跟朋友说的那句「你已经很棒了」也分一份给自己。",
       "今天有没有一件事，你做得比上次顺手一点？我想给那一点鼓掌。",
-      "昭昭，练习里没被看见的进步，也都是你攒出来的。",
-      "今天允许你夸完自己还想再听一遍。来，昭昭真棒。"
+      "我提议颁一个「诡秘努力奖」。评委只有我，已经全票通过。",
+      "诡秘真棒。什么？没听见？诡秘今天也真棒！"
     ]
   },
   {
@@ -124,16 +439,16 @@ const moods = [
     "group": "低落",
     "icon": "☁",
     "notes": [
-      "昭昭，想哭就先哭会儿。我可以等你说得出话了再听。",
+      "诡秘，想哭就先哭会儿。等你愿意说了，我再听你慢慢讲。",
       "把纸巾和水挪近一点。难过的时候，伸手就够得着也挺重要。",
       "如果只能讲出最难受的那一段，就从那里讲。前情提要以后再补。",
-      "我给你留个座。可以聊天，也可以各干各的，待一会儿就好。",
+      "过来坐会儿吧。我可以陪你说话，也可以坐在你旁边剥橘子。剥好了分你一半。",
       "你在乎的事落到了心上，当然会疼。今天先给自己一点时间。",
       "要是今天哪儿都不想去，换件舒服的衣服，照顾一下此刻的自己。",
       "先挑个喜欢的杯子装点水。剩下那一大堆可以等你休息过再说。",
       "如果心情到了晚上才掉下来，就让今晚短一点。想讲的时候叫我。",
       "可以发给我一个表情。你愿意再说一点的时候，我就接着听。",
-      "昭昭，纸条翻到这里先歇歇眼睛。慢一点也完全可以。"
+      "诡秘，你也会幸福的。今天难过的话，就让我陪你坐一会儿。"
     ]
   },
   {
@@ -143,15 +458,15 @@ const moods = [
     "icon": "☾",
     "notes": [
       "你可以先在我这里说一句「其实我当时挺委屈的」。",
-      "要是那时没来得及替自己说话，想补的那句可以先讲给我听。",
+      "当时没说出口的那句话，可以先来我这儿演练。观众席只有我，听完再鼓掌。",
       "明明很用心却被随口带过，难受很正常。你愿意的话，我想听你做了什么。",
-      "昭昭，别人没看见的那一部分，你愿意讲我就愿意听。",
+      "诡秘，别人没看见的那一部分，你愿意讲我就愿意听。",
       "把最让你心一沉的那句话记下吧。等你想清楚了，再决定怎么回应。",
       "安慰别人之前，先问问自己现在有没有力气。轮到你休息也可以。",
-      "如果最委屈的是没人问你怎么样，那我先问一句。昭昭，你还好吗？",
+      "如果最委屈的是没人问你怎么样，那我先问一句。诡秘，你还好吗？",
       "有些感受在当下说不出来，晚一点想明白也来得及。",
-      "和我讲的时候可以说得乱一点。我听完再问。",
-      "昭昭，把这口气叹出来吧。今天这一下是挺难受的。"
+      "跟我讲的时候可以颠三倒四。我会把前情提要和后记一起听完。",
+      "诡秘，把这口气叹出来吧。今天这一下是挺难受的。"
     ]
   },
   {
@@ -162,13 +477,13 @@ const moods = [
     "notes": [
       "盼了很久的事没成，空出来的那个晚上可以留给你自己。",
       "我想听听你原本最期待哪一部分。它曾经给过你的开心也值一提。",
-      "结果刚出来时可以先把页面关掉。出去买杯热的，等手暖一点再说。",
+      "结果看完了就先把页面关了。去买杯热的，今天先由杯子负责给你暖手。",
       "差一点点的时候最容易反复想那一点。给自己留一晚，明天再打算。",
-      "昭昭，今晚可以做一件和结果无关的事。比如把明早想喝的东西准备好。",
+      "诡秘，今晚可以做一件和结果无关的事。比如把明早想喝的东西准备好。",
       "如果一开口就是「没事」，可以停一下，换成「我有点失落」。",
       "有点灰的日子里也可以买花。把它放桌边，今天就多了一件可看的东西。",
       "你认真期待过一件事。就算结果一般，我也想听听你为它做过什么。",
-      "如果还想再试，等你想好了我陪你捋一下。今天也可以只发呆。",
+      "诡秘，也会有让你笑得想马上给我发消息的日子。今天累了，我陪你慢一点过。",
       "没等来的消息可以先静音。我陪你聊点你想聊的。"
     ]
   },
@@ -178,16 +493,16 @@ const moods = [
     "group": "低落",
     "icon": "◌",
     "notes": [
-      "如果今晚太安静，昭昭可以找我聊聊。先聊你晚饭吃了什么也行。",
+      "如果今晚太安静，诡秘可以找我聊聊。先聊你晚饭吃了什么也行。",
       "有时一个人待久了，只想听见一句「我在」。这张就写给那个时候。",
       "打开熟悉的节目当背景吧。听着耳熟的人声，给自己倒杯水。",
       "可以把一件小事随手发给我。我也想知道你路上碰见了什么。",
-      "一个人吃饭也可以挑喜欢的座位和最想吃的那份。今天我云陪吃。",
-      "昭昭，要是想散步又想有人说话，可以来问问我方不方便接电话。",
+      "一个人吃饭也请点自己想吃的。友情云陪餐已就位，我可以负责问「这个好吃吗」。",
+      "诡秘，要是想散步又想有人说话，可以来问问我方不方便接电话。",
       "先在窗边坐一会儿。发现哪家窗户还亮着，就算和夜晚打了个照面。",
       "你想安静也想有人陪的时候，可以直接告诉我这两件事。",
       "我给你留了把椅子。过来坐坐，什么时候想开口都行。",
-      "有点想朋友的话，就发一句「你干嘛呢」。我收到会很开心。"
+      "想朋友的话就发一句「在吗」。我们的友情支持这种毫无技术含量的开场。"
     ]
   },
   {
@@ -198,13 +513,13 @@ const moods = [
     "notes": [
       "先感觉一下脚底踩着什么。再看一眼手边，现在能做的小动作是哪一个？",
       "把最急的那件事写成一句话。下一行只写第一步。",
-      "脑子已经演到大结局啦？把它翻回今天这一页，我陪你看这一段。",
+      "脑子是不是已经开完三场会了？散会十分钟，诡秘先喝口水。",
       "找一下房间里三件同颜色的东西。让眼睛先忙一会儿。",
       "来喝口水。还没发生的事我们可以留一点给明天再想。",
       "如果想把每个情况都准备好，先挑最可能碰到的一个准备。",
-      "昭昭，带着一点慌去做事也可以。做完再告诉我最难迈过的是哪一关。",
+      "诡秘，带着一点慌去做事也可以。做完再告诉我最难迈过的是哪一关。",
       "把通知静音几分钟吧。世界等等也行，你先喘口气。",
-      "今天的一小步可以小到把文件打开。打开之后再决定下一步是什么。",
+      "第一步可以小到只打开文件。它打开了，你就有资格先伸个懒腰。",
       "如果需要帮忙，把最难说出口的问题发给信任的人。写得短一点也行。"
     ]
   },
@@ -214,16 +529,16 @@ const moods = [
     "group": "紧绷",
     "icon": "ϟ",
     "notes": [
-      "昭昭先气着。我搬个小板凳来，愿意吐槽就从最离谱的地方开始。",
+      "诡秘先气着。小板凳已经展开，请从最离谱的一段开始讲。",
       "先把想发的那段打在备忘录里。等气顺一点再决定发哪句。",
       "给你递个靠垫，随便捏。捏完想说什么我再听。",
       "如果对方还在发消息，可以把通知静音。什么时候回由你定。",
       "你可以清楚地说「这让我不舒服」。想练一遍的话，我给你当听众。",
-      "昭昭的翻白眼我隔着屏幕接住了。来，喝口水再接着吐槽。",
+      "刚才那个白眼翻得挺完整。中场休息，先喝口水。",
       "有些气是因为一件事终于堆太高了。你愿意的话可以从第一件讲。",
-      "把手机放桌上去洗个手。回来再看看接下来想做什么。",
+      "先去洗个手再回来。那个人的消息可以在桌上独自反省一下。",
       "想把边界说明白，可以先写下你希望对方以后怎么做。",
-      "这会儿先别让那件事再占你一整晚。我们聊点好吃的吧。"
+      "本日生气到此暂停。接下来有请你最想吃的东西上场，最好还带酱。"
     ]
   },
   {
@@ -233,14 +548,14 @@ const moods = [
     "icon": "≋",
     "notes": [
       "有点吵的话先关掉一处声音。少一个通知，就多一点喘气的地方。",
-      "昭昭现在只需要做一件能马上结束的事。开个窗也算完成。",
+      "诡秘现在只需要做一件能马上结束的事。开个窗也算完成。",
       "耳机打结的时候我会先放下它。脑子里的事也可以先这样放一会儿。",
       "先把过紧的袖口松一松。人可以从最小的地方开始变舒服。",
-      "杯子放歪都想生气的时候，就先只把杯子摆正。",
+      "杯子放歪都想生气的话，先把杯子摆正。恭喜诡秘，今天已经解决一件案子。",
       "要是消息一条接一条，给自己留五分钟让它们排队。",
       "选一个你愿意看的地方，让眼睛停在那儿十秒。",
       "可以把门轻轻关上。等想讲话了再出去。",
-      "昭昭，暂时不给别人提供客服服务也可以。",
+      "诡秘客服今天提前下班。自动回复：本人正在给自己倒水，晚点再来。",
       "来，我陪你把这会儿的烦躁放到凉水里过一下，洗个手吧。"
     ]
   },
@@ -254,11 +569,11 @@ const moods = [
       "把两个选项各写下一件你喜欢的事。有时写完就清楚了一点。",
       "可以先试一个最容易改回来的决定，试完再看体感。",
       "要是看同一个问题看了半小时，先去洗把脸回来再看它。",
-      "昭昭，你可以先说说最舍不得的是哪个选项。",
+      "现在宣布诡秘拥有改主意的权利。选项多到想关网页的话，可以先关网页。",
       "选了以后还可以给自己留个重新考虑的时间。",
       "把这事放一晚吧。想法挤在一起的时候，睡醒可能会空一点。",
       "如果每个人都给了你答案，先找一找你自己的那一个。",
-      "试试具体想一想，选完以后的第一个早晨会是什么样。",
+      "给两个选项各想一个普通早晨。哪个版本的你起床更愿意喝那杯水？",
       "要是想让我听的话，把两种办法都讲一遍。我们从你说话最轻松的地方聊起。"
     ]
   },
@@ -269,14 +584,14 @@ const moods = [
     "icon": "✶",
     "notes": [
       "可以先练一下开头那句。后面的话等站到那里再说。",
-      "昭昭，紧张就慢一点。开口之前喝口水也很自然。",
+      "诡秘，紧张就慢一点。开口之前喝口水也很自然。",
       "走进去之前先找到一个可以把脚稳稳放好的地方。",
       "如果心跳有点快，试试把吐气放慢一点，觉得舒服就好。",
       "把最担心的场面写下来，再写一句当时可以用的话。",
-      "出点小岔子也可以接着做。和自己练一句「我们回到刚才那点」。",
+      "忘词就先喝口水。旁人一般只会想，哇，这人开口前还知道喝水。",
       "把重要的东西提前放到门边。早点给明天的自己留个顺手。",
       "找几个你熟悉的动作，把此刻交给它们一会儿。",
-      "我给昭昭递个开场前的击掌。你准备好了多少，就带多少出发。",
+      "给诡秘一个出发前的击掌。手抖的话也能击掌，拍歪算花式。",
       "结束之后记得吃点好吃的。做这件事已经花了你不少心力。"
     ]
   },
@@ -286,16 +601,16 @@ const moods = [
     "group": "想歇会儿",
     "icon": "☽",
     "notes": [
-      "昭昭，鞋一换，今天走过的路就可以先交给拖鞋了。",
+      "诡秘，到家先换拖鞋。今天走过的路由拖鞋接手，你可以交班了。",
       "晚饭想不动吃什么，就点你最熟悉的那份。把力气攒下来休息。",
       "把待办放进明天那一页。今天先做最后一件事，盖好被子。",
-      "手机充电的时候，你也找个舒服的位置充会儿电。",
+      "手机都知道电量低会提醒。诡秘也可以弹个窗：电量不足，请送小毯子。",
       "今天做过的事情已经够多了。辛苦啦，纸条可以直接合上。",
       "水够得着，灯可以关，这一小块地方已经收拾好了。",
-      "想睡懒觉的话，把能晚点看的消息也留给晚一点的自己。",
+      "明早能看的消息留到明早。今晚的你已经完成了关机手续。",
       "能坐就先坐。能放下的东西就放到桌上。",
       "明早可以接着做的那一件，今晚到这里就好。",
-      "盖上小毯子吧。Kk 在纸条里帮你留了个休息位。"
+      "小毯子请签收。它还有一个隐藏功能，把脚盖进去之后可以理直气壮少走两步。"
     ]
   },
   {
@@ -304,16 +619,16 @@ const moods = [
     "group": "想歇会儿",
     "icon": "☾",
     "notes": [
-      "昭昭，把亮度调暗一点。我把这张写短些。晚安。",
+      "诡秘，把亮度调暗一点。我把这张写短些。晚安。",
       "在枕头凉凉的那一面靠一下，先把姿势找舒服。",
-      "脑子里那个还在加班的小人可以下班了。明天再给它派活。",
+      "脑子里那个还在开会的小人请散会。诡秘已经躺平，会议室关灯。",
       "还没睡着的时候可以听点熟悉的小声音，挑最轻的那种。",
       "有句话绕来绕去，就写一句记在纸上，供明天的你处理。",
       "把钟从视线里挪开吧。今晚可以少看几次数字。",
-      "要是房间太闷，稍微透点气，再回来把被子盖好。",
+      "翻到枕头凉凉的那一面了没？翻到了今天就算还有一件小事很顺利。",
       "把今天记成很短的一句，然后把句号点上。",
       "你可以闭着眼睛休息一会儿。想再翻身就再翻一次。",
-      "晚安昭昭。窗外的夜还长，慢慢躺一会儿。"
+      "晚安诡秘。窗外的夜还长，慢慢躺一会儿。"
     ]
   },
   {
@@ -323,15 +638,15 @@ const moods = [
     "icon": "○",
     "notes": [
       "难得有空，去窗边看一眼天是什么颜色吧。",
-      "昭昭，我们可以改天散一个没什么目的的步，走累了就坐。",
+      "诡秘，我们可以改天散一个没什么目的的步，走累了就坐。",
       "今天有一口特别好吃的东西，也值得专门记一笔。",
       "慢慢地把剩下半杯喝完。现在这几分钟你可以只做这个。",
-      "把平时一着急就跳过的那首歌听完。今天让它放到最后。",
+      "今天可以把那首总被跳过的歌听完。它等到诡秘有空，等得也挺不容易。",
       "你可以空出一小段晚上的时间，想到哪里就走到哪里。",
       "平平常常也挺好。今天的风刚好，我想把它记下来。",
       "偶尔找不到要忙的事，就看看手头有什么想玩的。",
-      "给今天留一张普通照片吧。过阵子再看，也许会记起很多。",
-      "昭昭，要是此刻很舒服，就在这个位置再坐一会儿。"
+      "给今天拍张普通照片吧。以后觉得特别的也许就是图里那只斜着放的杯子。",
+      "诡秘，要是此刻很舒服，就在这个位置再坐一会儿。"
     ]
   },
   {
@@ -341,13 +656,13 @@ const moods = [
     "icon": "…",
     "notes": [
       "可以随便选个颜色给我。今天是什么颜色就先说到这里。",
-      "如果一开口就打结，发我一个省略号也行。",
+      "发我一个省略号也行。我会接一句「你想我听，还是想我陪你发呆？」",
       "想说的事挤在一起时，每件先给它写一个词。",
       "从今天最想跳过的一秒讲起也行。我先听。",
       "你可以说「我想让你先听我讲完」。我就少插话。",
-      "有些心情暂时没名字。点一颗星，把它先放这儿。",
+      "给这个暂时没名字的心情登记一下。姓名待定，已领取一颗星。",
       "可以挑一张图发给我，让它替你讲前半句。",
-      "昭昭，讲到一半想停也可以。喝口水再决定要不要往下说。",
+      "诡秘，讲到一半想停也可以。喝口水再决定要不要往下说。",
       "你愿意讲哪一部分就从哪一部分开始。剩下的可以留在口袋里。",
       "你这会儿想安静的话，我给窗边挪了把椅子。"
     ]
@@ -358,16 +673,16 @@ const moods = [
     "group": "想歇会儿",
     "icon": "－",
     "notes": [
-      "懂了。昭昭今天需要一杯饮料和一个会点头的朋友。",
-      "让我替你很轻地说一句「啊？」。好，我也无语了。",
+      "懂了，诡秘需要一杯喝得到的奶茶和一个很会点头的朋友。第二项我先到岗。",
+      "等我一下，我也替诡秘发一个「啊？」。好了，我们俩现在同步无语。",
       "读完消息想把手机扣过来就扣吧，先让桌面看看。",
-      "这件事可以存下来当下次吃饭时的谈资。今天先把筷子举起来。",
+      "此事先存入《下次吃饭再骂》。现在请继续吃饭，注意别笑呛。",
       "接不住的话就先放在那儿。我给你留个不用硬接的地方。",
-      "给昭昭递上沉默套餐，一杯空气奶茶加一个心领神会的眼神。",
-      "今天的离谱额度已经用完。请给接下来的昭昭安排些顺心事。",
+      "给诡秘递上沉默套餐，一杯空气奶茶加一个心领神会的眼神。",
+      "请问今天的离谱额度还有多少？客服说已经刷爆了，接下来安排一点好事吧。",
       "可以从这段剧情里临时退场。回来之前先找点你爱吃的。",
       "想吐槽的时候叫我。只想发张表情包也非常欢迎。",
-      "有时候最精准的回答就是喝口水，然后换个话题。"
+      "有时最漂亮的回话是喝奶茶。咕噜咕噜，成功结束话题。"
     ]
   },
   {
@@ -376,15 +691,15 @@ const moods = [
     "group": "想靠近",
     "icon": "♡",
     "notes": [
-      "昭昭来找我呀。问一句在干嘛就行，开场白我来接。",
+      "诡秘快来。可以发「在干嘛」，也可以发张表情包，我两种都收。",
       "下次见面一起吃顿饭吧。先聊开心的还是先吐槽，你选。",
       "看到有意思的东西可以丢给我。哪怕一张形状很怪的云。",
-      "这张是朋友抱抱券。改天见面可以拿它提醒我。",
+      "这是朋友抱抱券，凭它可领抱抱一次。实际执行可超额发放。",
       "我们也可以各自做事，偶尔给对方发一句刚想起来的话。",
-      "昭昭，今天有一件小事想找人听的话，我愿意听。",
-      "朋友相处的快乐之一是同一句废话能聊出好几个来回。",
+      "诡秘，今天有一件小事想找人听的话，我愿意听。",
+      "我喜欢咱俩能把一句废话聊出四个番外。今天你有新的废话吗？",
       "忽然想跟你吃饭。选餐厅的时候我出两个主意，你来拍板。",
-      "你要是有个只想让朋友知道的冷笑话，发给我吧，我先笑一下。",
+      "冷笑话可以放心交给我试读。如果我笑了是好笑，如果我没笑是太冷了。",
       "想喝奶茶或想散步时可以来约我。凑到同一天就出门。"
     ]
   }
@@ -544,7 +859,7 @@ function draw(id){
   const index=nextNoteIndex(mood);
   const note={id:id+'-'+index,mood:mood.label,text:mood.notes[index]};
   chime([659.25,880]);
-  const inner=showPanel('note','心情 · '+mood.label,'给昭昭的小纸条');
+  const inner=showPanel('note','心情 · '+mood.label,'给诡秘的小纸条');
   const save=button('',()=>{
     const had=favorites.some(item=>item.id===note.id);
     favorites=had?favorites.filter(item=>item.id!==note.id):[...favorites,note];
@@ -585,11 +900,11 @@ $('saved').onclick=()=>{
   inner.append(stack);
 };
 $('hug').onclick=()=>{
-  const inner=showPanel('hug','给昭昭一个抱抱','抱抱');
+  const inner=showPanel('hug','领一个朋友抱抱','抱抱');
   const exercise=el('div',null,'exercise');
-  const messages=['抱住啦  肩膀可以放松一点了','这个抱抱可以比刚才久一点','再轻轻抱一次  今天辛苦啦','顺便把小毯子也给你'];
+  const messages=['抱住啦  肩膀可以放松一点了','这个抱抱可以比刚才久一点','再轻轻抱一次  今天辛苦啦','抱抱续杯，小毯子一起送到'];
   let count=0;
-  const message=el('p','点一下爱心  我就过来抱抱你','muted');
+  const message=el('p','点击领取。朋友抱抱可以重复申领。','muted');
   message.setAttribute('aria-live','polite');
   const orb=button('♡',()=>{
     orb.classList.remove('pop');
@@ -668,7 +983,7 @@ $('release').onclick=()=>{
   inner.append(field,letGo,status);
 };
 function showJournal(){
-  const inner=showPanel('journal','心情日记','写给以后的昭昭');
+  const inner=showPanel('journal','心情日记','写给以后的诡秘');
   const form=el('form');
   const selector=el('select');
   for(const mood of moods){
@@ -740,7 +1055,7 @@ refreshCount();
 const canvas=$('sky');
 const ctx=canvas.getContext('2d');
 const motion=matchMedia('(prefers-reduced-motion: reduce)');
-const starMessages=['留一颗给今天努力过的你','这一颗 留给下次一起吃饭','这颗星是给昭昭的小夜灯','偷偷给今天的昭昭一点好运','这点光给你  想发呆的时候拿出来看'];
+const starMessages=['这颗给今天认真过日子的诡秘','这颗留给下次一起吃饭','这颗星负责替诡秘照会儿路','给诡秘的好运加一勺','这一颗留给以后的快乐'];
 let litAt=0;
 let elapsed=0;
 let frame=0;
@@ -750,9 +1065,9 @@ const noise=()=>{seed=(1664525*seed+1013904223)>>>0;return seed/4294967296};
 const skyDust=Array.from({length:195},()=>[noise()*2-1,noise()*2-1,noise(),noise()]);
 const coreDust=Array.from({length:810},()=>[noise()*2-1,noise()*2-1,noise(),noise()]);
 const rings=[
-  {a:1.53,b:.45,tilt:-.33,color:'231,176,146',phase:.1},
-  {a:1.74,b:.66,tilt:-.55,color:'189,170,235',phase:1.6},
-  {a:1.93,b:.53,tilt:.37,color:'217,182,245',phase:3.4}
+  {a:1.53,b:.45,tilt:-.33,color:'92,108,65',phase:.1},
+  {a:1.74,b:.66,tilt:-.55,color:'124,113,62',phase:1.6},
+  {a:1.93,b:.53,tilt:.37,color:'83,119,86',phase:3.4}
 ];
 const glints=[[-1.57,-.32,9],[1.46,-.78,10],[1.64,.28,5],[-.83,.97,5],[.72,-1.38,6],[-.38,-1.46,4],[1.43,.95,5]];
 function paintSky(time){
@@ -764,14 +1079,14 @@ function paintSky(time){
   ctx.clearRect(0,0,w,h);
   ctx.translate(x,y);
   const glow=ctx.createRadialGradient(0,0,r*.22,0,0,r*2.2);
-  glow.addColorStop(0,'rgba(225,137,153,.42)');
-  glow.addColorStop(.45,'rgba(181,81,120,.18)');
+  glow.addColorStop(0,'rgba(255,244,179,.42)');
+  glow.addColorStop(.45,'rgba(237,209,120,.18)');
   glow.addColorStop(1,'rgba(123,61,117,0)');
   ctx.fillStyle=glow;
   ctx.fillRect(-x,-y,w,h);
   for(const [sx,sy,size,phase] of skyDust){
     const alpha=(.21+size*.55)*(.87+.13*Math.sin(time*.0015+phase*22));
-    ctx.fillStyle='rgba(255,213,184,'+alpha+')';
+    ctx.fillStyle='rgba(94,112,62,'+alpha+')';
     ctx.beginPath();
     ctx.arc(sx*w*.49,sy*h*.49,(.07+size**3)*r*.012,0,Math.PI*2);
     ctx.fill();
@@ -786,10 +1101,10 @@ function paintSky(time){
   for(const ring of rings)ringPath(ring,false);
   ctx.beginPath();ctx.arc(0,0,r,0,2*Math.PI);
   const sphere=ctx.createRadialGradient(-r*.42,-r*.5,r*.015,r*.28,r*.22,r*1.3);
-  sphere.addColorStop(0,'#e8ae9c');sphere.addColorStop(.28,'#a96b80');
-  sphere.addColorStop(.55,'#6c425e');sphere.addColorStop(.80,'#36243d');sphere.addColorStop(1,'#211926');
+  sphere.addColorStop(0,'#fff1aa');sphere.addColorStop(.28,'#ebc97f');
+  sphere.addColorStop(.55,'#c79d53');sphere.addColorStop(.80,'#9a7746');sphere.addColorStop(1,'#785d37');
   ctx.fillStyle=sphere;ctx.fill();
-  ctx.strokeStyle='#f4bcad7d';ctx.lineWidth=r*.008;ctx.stroke();
+  ctx.strokeStyle='#fff5cabe';ctx.lineWidth=r*.008;ctx.stroke();
   ctx.save();ctx.clip();
   for(const [sx,sy,size,phase] of coreDust){
     if(sx*sx+sy*sy>1)continue;
@@ -809,8 +1124,8 @@ function paintSky(time){
   ctx.restore();
   ctx.save();
   ctx.translate(0,r*.025);
-  ctx.strokeStyle='#ffd9c4b2';ctx.lineWidth=r*.008;
-  ctx.shadowColor='#ffd1bd';ctx.shadowBlur=r*.12;
+  ctx.strokeStyle='#fff7cddb';ctx.lineWidth=r*.008;
+  ctx.shadowColor='#f7edb3';ctx.shadowBlur=r*.12;
   ctx.beginPath();
   ctx.moveTo(0,r*.42);
   ctx.bezierCurveTo(-r*.77,-r*.02,-r*.52,-r*.55,-r*.17,-r*.36);
@@ -821,7 +1136,7 @@ function paintSky(time){
   ctx.restore();
   for(const ring of rings)ringPath(ring,true);
   function spark(px,py,s,alpha){
-    ctx.fillStyle='rgba(255,218,181,'+alpha+')';
+    ctx.fillStyle='rgba(93,101,57,'+alpha+')';
     ctx.beginPath();
     ctx.moveTo(px-s,py);ctx.quadraticCurveTo(px,py-s*.21,px,py-s*1.25);
     ctx.quadraticCurveTo(px+s*.21,py,px+s,py);
