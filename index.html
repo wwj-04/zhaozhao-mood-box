@@ -1,0 +1,889 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#17131d">
+<title>昭昭的情绪盒子</title>
+<style>
+:root{color-scheme:dark;--bg:#17131d;--text:#fbf1eb;--muted:#c5b3be;--gold:#e7bda0;--rose:#f3c2c2;--line:#ffffff20;--serif:"Songti SC","Noto Serif CJK SC","SimSun",serif;--sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans CJK SC","Microsoft Yahei",sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 var(--sans);overflow-x:hidden}button,input,textarea,select{font:inherit}button{cursor:pointer;color:inherit}button,a,input,textarea,select{-webkit-tap-highlight-color:transparent}button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid var(--rose);outline-offset:4px}button:disabled{cursor:default;opacity:.53}button,a{touch-action:manipulation}a{color:inherit;text-decoration:none}[hidden]{display:none!important}
+.wrap{width:min(1160px,calc(100% - 88px));margin-inline:auto}.top{height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px;border-bottom:1px solid var(--line);position:relative;z-index:1}.brand{display:inline-flex;align-items:center;gap:12px;font-family:var(--serif);font-size:1.12rem;letter-spacing:.07em}.brand i{display:grid;place-items:center;width:33px;height:33px;border-radius:50%;border:1px solid #e8bb9b65;color:var(--gold);font:1.22rem var(--serif)}.nav{display:flex;gap:9px}.ghost,.action,.pill,.link-button{border:1px solid var(--line);background:#ffffff07;border-radius:999px;padding:9px 16px;min-height:42px;white-space:nowrap;font-size:.9rem;transition:background .2s,border-color .2s,transform .2s}.ghost:hover,.pill:hover,.link-button:hover{background:#fff1;border-color:#e7bda078}.action{display:inline-flex;align-items:center;justify-content:center;gap:9px;background:#edc4b4;color:#32202a;border-color:transparent;font-weight:650;padding:11px 21px}.action:hover{background:#ffdac9;transform:translateY(-2px)}.ghost span{color:var(--gold)}.hero{position:relative;isolation:isolate;background:radial-gradient(ellipse at 75% 38%,#3a325b 0%,#251f37 43%,#19151f 75%);overflow:hidden}.hero::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.28;background:radial-gradient(1px 1px at 15% 18%,#fff 85%,transparent),radial-gradient(1px 1px at 81% 40%,#ffd6ad 85%,transparent),radial-gradient(1px 1px at 48% 67%,#ffe3cb 85%,transparent);background-size:173px 199px,239px 167px,281px 207px;mask-image:linear-gradient(#000 60%,transparent)}.hero-inner{min-height:566px;display:grid;grid-template-columns:1fr 1.05fr;align-items:center;padding-block:40px 51px}.hero-copy{position:relative;z-index:1}.eyebrow{color:var(--gold);font-size:.88rem;letter-spacing:.17em;margin:0 0 20px;display:flex;align-items:center;gap:11px}.eyebrow::before{content:"";width:27px;height:1px;background:currentColor;opacity:.65}.hero h1{font:500 clamp(2.7rem,6vw,5.5rem)/1.19 var(--serif);letter-spacing:.05em;margin:0 0 23px}.hero h1 em{font-style:normal;color:#f2cec6}.intro{color:#dac8d0;margin:0 0 27px;line-height:1.85}.cta-row{display:flex;gap:11px;flex-wrap:wrap}.art{display:grid;justify-items:center;min-width:0;position:relative}.starglobe{display:block;aspect-ratio:1.18;width:100%;max-width:572px;position:relative;background:none;border:0;padding:0;border-radius:50%;cursor:pointer}.starglobe canvas{width:100%;height:100%;display:block;pointer-events:none}.star-caption{display:flex;align-items:center;justify-content:center;gap:12px;color:#e7c6be;font-size:.86rem;letter-spacing:.12em;margin-top:-4px;text-align:center;line-height:1.5;min-height:24px;max-width:90%}.star-caption::before,.star-caption::after{content:"";width:18px;height:1px;background:#dcae9460;flex-shrink:0}.panel{padding-block:58px 64px;border-top:1px solid var(--line);scroll-margin-top:15px}.section-head{display:flex;justify-content:space-between;gap:16px;align-items:end;margin-bottom:22px}.section-head h2{font:500 clamp(1.75rem,3.4vw,2.75rem)/1.33 var(--serif);letter-spacing:.055em;margin:0 0 9px}.section-head p{margin:0;color:var(--muted)}.filters{display:flex;flex-wrap:wrap;gap:9px;margin-bottom:20px}.pill{min-height:40px;color:var(--muted);padding:7px 15px}.pill[aria-pressed="true"]{color:#301d28;background:#e7b8bc;border-color:#e7b8bc;font-weight:650}.mood-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:11px}.mood{--tint:#f0b6bc;min-width:0;min-height:104px;display:grid;align-content:center;text-align:left;justify-items:start;gap:5px;padding:12px 15px;border:1px solid var(--line);border-radius:12px;background:radial-gradient(ellipse at 92% 0%,color-mix(in srgb,var(--tint) 10%,transparent),transparent 80%),#211b2e;transition:transform .2s,border-color .2s,background .2s}.mood:hover{transform:translateY(-3px);border-color:var(--tint);background-color:#302332}.mood b{font-size:1rem;font-weight:550}.mood-icon{color:var(--tint);font:1.28rem/1 var(--serif)}.quiet{background:radial-gradient(ellipse at 8% 50%,#38263080,transparent 70%),#1c1722}.tool-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}.tool-card{background:#ffffff06;border:1px solid var(--line);border-radius:16px;min-height:151px;text-align:left;padding:20px;display:grid;align-content:start;gap:6px;transition:background .2s,border-color .2s}.tool-card:hover{background:#ebc19c18;border-color:#f6c0b26d}.tool-card i{color:#e8b8a7;font:1.6rem/1.2 var(--serif);height:31px}.tool-card b{font:500 1.22rem/1.4 var(--serif);letter-spacing:.035em}.tool-card small{font-size:.9rem;color:var(--muted)}.foot{display:flex;justify-content:space-between;gap:16px;align-items:center;padding-block:23px;color:var(--muted);font-size:.9rem}.foot strong{color:#e7c7bf;font-weight:400}
+dialog{padding:0;border:1px solid #e7bda063;border-radius:22px;color:var(--text);width:min(570px,calc(100% - 24px));max-height:min(86vh,790px);overflow:auto;background:radial-gradient(ellipse at 90% 0%,#4a2d3e 0%,#2c202f 48%,#231c2a 100%);box-shadow:0 30px 125px #07060bc7}dialog::backdrop{background:#100c16c7;backdrop-filter:blur(5px)}.modal-inner{padding:30px 29px 28px}.close{position:absolute;right:13px;top:12px;display:grid;place-items:center;width:43px;height:43px;border-radius:50%;border:1px solid var(--line);background:#281d2bac;font-size:1.45rem;z-index:1}.close:hover{background:#604152}.modal-head{color:var(--gold);font-size:.85rem;letter-spacing:.13em;margin:0 35px 4px 0}.modal-inner h2{font:500 clamp(1.55rem,5vw,2.18rem)/1.3 var(--serif);margin:0 35px 13px 0;letter-spacing:.045em}.modal-inner p{margin:0 0 16px}.muted{color:var(--muted)}.letter{padding:24px 19px;margin:20px 0 15px;border-radius:12px;border:1px solid #e7bda03d;color:#ffece5;background:#140f164a;white-space:pre-line;overflow-wrap:anywhere;font:500 clamp(1rem,3.7vw,1.23rem)/1.95 var(--serif)}.modal-actions{display:flex;flex-wrap:wrap;gap:9px;align-items:center;margin-top:17px}.modal-actions button{min-height:43px}.toast{position:fixed;left:50%;bottom:max(20px,env(safe-area-inset-bottom));transform:translateX(-50%);border:1px solid #eac4ac66;border-radius:30px;background:#332336;color:#fff3e9;padding:10px 16px;max-width:calc(100% - 25px);z-index:3;text-align:center;box-shadow:0 8px 26px #08050a8c}.stack{display:grid;gap:10px}.entry{border:1px solid var(--line);border-radius:12px;background:#150f1938;padding:13px 14px}.entry b{color:#f4c8b5}.entry p{white-space:pre-wrap;overflow-wrap:anywhere;margin:7px 0 8px}.entry time{display:block;color:var(--muted);font-size:.85rem}.entry button{margin-top:6px}.area{width:100%;border:1px solid #ffffff33;background:#19121d;color:var(--text);padding:10px 12px;border-radius:10px;min-height:92px;resize:vertical}select{width:100%;border:1px solid #ffffff33;background:#201725;color:var(--text);padding:10px 12px;border-radius:10px;min-height:44px}input[type=range]{width:100%;accent-color:#e9b9bc}.field{display:grid;gap:6px;margin:14px 0}.field span{color:#f0d8d1}.subhead{font:500 1.24rem/1.4 var(--serif);margin:22px 0 11px}.exercise{text-align:center}.breath-track{height:191px;display:grid;place-items:center}.halo{width:110px;height:110px;border-radius:50%;display:grid;place-items:center;text-align:center;background:radial-gradient(circle at 42% 34%,#f0b7b95c,#c681ac30 70%);border:1px solid #ebbecba0;box-shadow:0 0 36px #f5a1cf4a;transform:scale(.84);transition:transform 1s ease;color:#fff4ed;font-size:1rem}.breath-track[data-phase="in"] .halo{transform:scale(1.42);transition-duration:4s}.breath-track[data-phase="out"] .halo{transform:scale(.84);transition-duration:6s}.exercise .modal-actions{justify-content:center}.hug-orb{width:138px;height:138px;display:grid;place-items:center;border:1px solid #e6b4a474;border-radius:50%;background:radial-gradient(circle at 31% 24%,#af637b,#68384e 60%,#382132);box-shadow:0 0 45px #ff94a95c;color:#ffebdf;font:4rem var(--serif);margin:26px auto;transition:transform .3s}.hug-orb:hover{transform:scale(1.05)}.hug-orb.pop{animation:pop .65s ease}@keyframes pop{45%{transform:scale(1.2);box-shadow:0 0 72px #f6a1c290}}.released{animation:release .75s ease both}@keyframes release{to{opacity:0;transform:translateY(-22px) scale(.97)}}.quiet .section-head{margin-bottom:23px}
+@media(max-width:940px){.mood-grid{grid-template-columns:repeat(5,minmax(0,1fr))}.hero-inner{min-height:480px}.wrap{width:calc(100% - 56px)}}
+@media(max-width:700px){.hero-inner{grid-template-columns:1fr;min-height:0;padding-block:39px 36px;gap:23px}.hero-copy h1{font-size:clamp(2.6rem,9vw,4.6rem)}.art{max-width:460px;width:100%;justify-self:center}.starglobe{aspect-ratio:1.27}.mood-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.tool-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.panel{padding-block:41px}.wrap{width:calc(100% - 40px)}}
+@media(max-width:410px){.top{height:63px;gap:7px}.brand{font-size:.96rem;gap:7px;letter-spacing:.025em}.brand i{width:26px;height:26px;font-size:1rem}.nav{gap:5px}.nav .ghost{padding:6px 8px;font-size:.82rem;min-height:37px}.mood-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.mood{min-height:78px;padding:9px 10px}.tool-card{padding:14px;min-height:126px}.wrap{width:calc(100% - 32px)}.modal-inner{padding:25px 17px 21px}.foot{flex-wrap:wrap}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<main>
+<div class="hero">
+<header class="wrap top">
+<a class="brand" href="#" aria-label="昭昭的情绪盒子 首页"><i aria-hidden="true">✧</i><span>昭昭的情绪盒子</span></a>
+<nav class="nav" aria-label="盒子设置">
+<button class="ghost" id="sound" aria-pressed="false">音效关</button>
+<button class="ghost" id="saved">收藏 <span id="saved-count">0</span></button>
+</nav>
+</header>
+<div class="wrap hero-inner">
+<div class="hero-copy">
+<p class="eyebrow">Kk 写给昭昭</p>
+<h1>昭昭的<br><em>情绪盒子</em></h1>
+<p class="intro">有好消息就来找我击掌<br>碰到糟心事 也可以在这里歇一会儿</p>
+<div class="cta-row"><a href="#moods" class="action">选一个心情</a><button id="random" class="ghost">随机拆封</button></div>
+</div>
+<div class="art">
+<button class="starglobe" id="light" aria-label="点亮一颗星星"><canvas id="sky" aria-hidden="true"></canvas></button>
+<div id="star-caption" class="star-caption" aria-live="polite">碰一下  留一颗星</div>
+</div>
+</div>
+</div>
+<section class="panel" id="moods" aria-labelledby="moods-title">
+<div class="wrap">
+<header class="section-head"><div><h2 id="moods-title">昭昭现在是什么心情</h2><p>选一个最像此刻的你  我给它留了几张纸条</p></div></header>
+<div class="filters" id="filters" aria-label="按心情筛选"></div>
+<div class="mood-grid" id="mood-grid"></div>
+</div>
+</section>
+<section class="panel quiet" aria-labelledby="quiet-title">
+<div class="wrap">
+<header class="section-head"><div><h2 id="quiet-title">在这里歇一会儿</h2><p>想做什么就点开  只待一会儿也可以</p></div></header>
+<div class="tool-grid">
+<button class="tool-card" id="hug"><i aria-hidden="true">♡</i><b>给昭昭一个抱抱</b><small>点一下 抱抱就送到</small></button>
+<button class="tool-card" id="breathe"><i aria-hidden="true">◉</i><b>一起慢慢呼吸</b><small>跟着月光做三轮呼吸</small></button>
+<button class="tool-card" id="release"><i aria-hidden="true">✦</i><b>放下一件烦恼</b><small>写给自己看  然后把它放走</small></button>
+<button class="tool-card" id="journal"><i aria-hidden="true">▤</i><b>心情日记</b><small>记下今天  回头慢慢看</small></button>
+</div>
+</div>
+</section>
+</main>
+<footer class="wrap foot"><strong>今天过得怎么样  有空就讲给我听</strong><span>你的朋友 Kk ✧</span></footer>
+<dialog id="modal" aria-labelledby="modal-title"><button class="close" id="close" aria-label="关闭" autofocus>×</button><div id="modal-inner" class="modal-inner"></div></dialog>
+<div id="toast" class="toast" role="status" hidden></div>
+<script>
+'use strict';
+const moods = [
+  {
+    "id": 0,
+    "label": "开心",
+    "group": "亮晶晶",
+    "icon": "✧",
+    "notes": [
+      "昭昭，先隔着屏幕击个掌！是什么好事？我要听有细节的版本。",
+      "看到好看的云、喝到好喝的东西都算。开心没有起步价。",
+      "趁还记得，给今天的好事取个名字。下次见面我想听完整版。",
+      "今天的快乐请你自己先吃最大的一口，剩一点讲给我听就够了。",
+      "笑到打不出字也没关系。发三个哈，我负责脑补剩下的。",
+      "如果今天有一秒让你觉得活着真好，把它记下来。这个瞬间值得留着。",
+      "去放一首让你想跟着走路的歌吧。给今天加个片尾曲。",
+      "要是有人问有什么可高兴的，就说我乐意。Kk 在旁边点头。",
+      "给刚才咧嘴笑的昭昭拍张照吧。糊一点也可以，快乐很清楚。",
+      "你开心我就跟着开心了一下。这个朋友当得挺划算。"
+    ]
+  },
+  {
+    "id": 1,
+    "label": "做到了",
+    "group": "亮晶晶",
+    "icon": "✷",
+    "notes": [
+      "昭昭，你真的做到了。先别翻到下一页，停一下听我鼓个掌。",
+      "把「总算做完了」改成「我做到了」读一遍。听起来是不是更像你应得的？",
+      "庆祝可以小到买个平时舍不得加的配料。今天那一份算你的奖杯。",
+      "我想听哪个环节最想放弃，以及你最后怎么把它做完的。",
+      "先记住这一刻。下次又觉得自己肯定不行，就把今天翻给自己看。",
+      "今天可以把这件事讲两遍。第一次讲结果，第二次讲你当时多想尖叫。",
+      "如果别人只看见结果，记得给一路收拾烂摊子的自己也鼓个掌。",
+      "今天的待办清单可以加一项「夸昭昭」。我已经勾上了。",
+      "完成以后觉得空空的也很正常。忙了那么久，身体可能还在等下一个指令。",
+      "昭昭，今晚把庆祝留得长一点。下一件事可以晚十分钟再来。"
+    ]
+  },
+  {
+    "id": 2,
+    "label": "想被夸",
+    "group": "亮晶晶",
+    "icon": "✦",
+    "notes": [
+      "昭昭来领今天的夸奖。你愿意告诉别人你也想被鼓励，这件事就很可爱。",
+      "我想夸夸还在学、还在试的你。第一次做也能有自己的办法。",
+      "今天照顾好自己的昭昭跟完成大事的昭昭一样值得鼓掌。",
+      "你认真挑一句合适的话回朋友的样子，值得被回赠同样的认真。",
+      "你能察觉自己什么时候需要休息，这比多撑半小时有用多了。",
+      "愿意承认自己也会慌的人很诚实。你可以带着这点慌继续做事。",
+      "把跟朋友说的那句「你已经很棒了」也分一份给自己。",
+      "今天有没有一件事，你做得比上次顺手一点？我想给那一点鼓掌。",
+      "昭昭，练习里没被看见的进步，也都是你攒出来的。",
+      "今天允许你夸完自己还想再听一遍。来，昭昭真棒。"
+    ]
+  },
+  {
+    "id": 3,
+    "label": "伤心",
+    "group": "低落",
+    "icon": "☁",
+    "notes": [
+      "昭昭，想哭就先哭会儿。我可以等你说得出话了再听。",
+      "把纸巾和水挪近一点。难过的时候，伸手就够得着也挺重要。",
+      "如果只能讲出最难受的那一段，就从那里讲。前情提要以后再补。",
+      "我给你留个座。可以聊天，也可以各干各的，待一会儿就好。",
+      "你在乎的事落到了心上，当然会疼。今天先给自己一点时间。",
+      "要是今天哪儿都不想去，换件舒服的衣服，照顾一下此刻的自己。",
+      "先挑个喜欢的杯子装点水。剩下那一大堆可以等你休息过再说。",
+      "如果心情到了晚上才掉下来，就让今晚短一点。想讲的时候叫我。",
+      "可以发给我一个表情。你愿意再说一点的时候，我就接着听。",
+      "昭昭，纸条翻到这里先歇歇眼睛。慢一点也完全可以。"
+    ]
+  },
+  {
+    "id": 4,
+    "label": "委屈",
+    "group": "低落",
+    "icon": "☾",
+    "notes": [
+      "你可以先在我这里说一句「其实我当时挺委屈的」。",
+      "要是那时没来得及替自己说话，想补的那句可以先讲给我听。",
+      "明明很用心却被随口带过，难受很正常。你愿意的话，我想听你做了什么。",
+      "昭昭，别人没看见的那一部分，你愿意讲我就愿意听。",
+      "把最让你心一沉的那句话记下吧。等你想清楚了，再决定怎么回应。",
+      "安慰别人之前，先问问自己现在有没有力气。轮到你休息也可以。",
+      "如果最委屈的是没人问你怎么样，那我先问一句。昭昭，你还好吗？",
+      "有些感受在当下说不出来，晚一点想明白也来得及。",
+      "和我讲的时候可以说得乱一点。我听完再问。",
+      "昭昭，把这口气叹出来吧。今天这一下是挺难受的。"
+    ]
+  },
+  {
+    "id": 5,
+    "label": "失落",
+    "group": "低落",
+    "icon": "◔",
+    "notes": [
+      "盼了很久的事没成，空出来的那个晚上可以留给你自己。",
+      "我想听听你原本最期待哪一部分。它曾经给过你的开心也值一提。",
+      "结果刚出来时可以先把页面关掉。出去买杯热的，等手暖一点再说。",
+      "差一点点的时候最容易反复想那一点。给自己留一晚，明天再打算。",
+      "昭昭，今晚可以做一件和结果无关的事。比如把明早想喝的东西准备好。",
+      "如果一开口就是「没事」，可以停一下，换成「我有点失落」。",
+      "有点灰的日子里也可以买花。把它放桌边，今天就多了一件可看的东西。",
+      "你认真期待过一件事。就算结果一般，我也想听听你为它做过什么。",
+      "如果还想再试，等你想好了我陪你捋一下。今天也可以只发呆。",
+      "没等来的消息可以先静音。我陪你聊点你想聊的。"
+    ]
+  },
+  {
+    "id": 6,
+    "label": "孤单",
+    "group": "低落",
+    "icon": "◌",
+    "notes": [
+      "如果今晚太安静，昭昭可以找我聊聊。先聊你晚饭吃了什么也行。",
+      "有时一个人待久了，只想听见一句「我在」。这张就写给那个时候。",
+      "打开熟悉的节目当背景吧。听着耳熟的人声，给自己倒杯水。",
+      "可以把一件小事随手发给我。我也想知道你路上碰见了什么。",
+      "一个人吃饭也可以挑喜欢的座位和最想吃的那份。今天我云陪吃。",
+      "昭昭，要是想散步又想有人说话，可以来问问我方不方便接电话。",
+      "先在窗边坐一会儿。发现哪家窗户还亮着，就算和夜晚打了个照面。",
+      "你想安静也想有人陪的时候，可以直接告诉我这两件事。",
+      "我给你留了把椅子。过来坐坐，什么时候想开口都行。",
+      "有点想朋友的话，就发一句「你干嘛呢」。我收到会很开心。"
+    ]
+  },
+  {
+    "id": 7,
+    "label": "焦虑",
+    "group": "紧绷",
+    "icon": "≈",
+    "notes": [
+      "先感觉一下脚底踩着什么。再看一眼手边，现在能做的小动作是哪一个？",
+      "把最急的那件事写成一句话。下一行只写第一步。",
+      "脑子已经演到大结局啦？把它翻回今天这一页，我陪你看这一段。",
+      "找一下房间里三件同颜色的东西。让眼睛先忙一会儿。",
+      "来喝口水。还没发生的事我们可以留一点给明天再想。",
+      "如果想把每个情况都准备好，先挑最可能碰到的一个准备。",
+      "昭昭，带着一点慌去做事也可以。做完再告诉我最难迈过的是哪一关。",
+      "把通知静音几分钟吧。世界等等也行，你先喘口气。",
+      "今天的一小步可以小到把文件打开。打开之后再决定下一步是什么。",
+      "如果需要帮忙，把最难说出口的问题发给信任的人。写得短一点也行。"
+    ]
+  },
+  {
+    "id": 8,
+    "label": "生气",
+    "group": "紧绷",
+    "icon": "ϟ",
+    "notes": [
+      "昭昭先气着。我搬个小板凳来，愿意吐槽就从最离谱的地方开始。",
+      "先把想发的那段打在备忘录里。等气顺一点再决定发哪句。",
+      "给你递个靠垫，随便捏。捏完想说什么我再听。",
+      "如果对方还在发消息，可以把通知静音。什么时候回由你定。",
+      "你可以清楚地说「这让我不舒服」。想练一遍的话，我给你当听众。",
+      "昭昭的翻白眼我隔着屏幕接住了。来，喝口水再接着吐槽。",
+      "有些气是因为一件事终于堆太高了。你愿意的话可以从第一件讲。",
+      "把手机放桌上去洗个手。回来再看看接下来想做什么。",
+      "想把边界说明白，可以先写下你希望对方以后怎么做。",
+      "这会儿先别让那件事再占你一整晚。我们聊点好吃的吧。"
+    ]
+  },
+  {
+    "id": 9,
+    "label": "烦躁",
+    "group": "紧绷",
+    "icon": "≋",
+    "notes": [
+      "有点吵的话先关掉一处声音。少一个通知，就多一点喘气的地方。",
+      "昭昭现在只需要做一件能马上结束的事。开个窗也算完成。",
+      "耳机打结的时候我会先放下它。脑子里的事也可以先这样放一会儿。",
+      "先把过紧的袖口松一松。人可以从最小的地方开始变舒服。",
+      "杯子放歪都想生气的时候，就先只把杯子摆正。",
+      "要是消息一条接一条，给自己留五分钟让它们排队。",
+      "选一个你愿意看的地方，让眼睛停在那儿十秒。",
+      "可以把门轻轻关上。等想讲话了再出去。",
+      "昭昭，暂时不给别人提供客服服务也可以。",
+      "来，我陪你把这会儿的烦躁放到凉水里过一下，洗个手吧。"
+    ]
+  },
+  {
+    "id": 10,
+    "label": "纠结",
+    "group": "紧绷",
+    "icon": "◇",
+    "notes": [
+      "如果这决定是朋友的，你会问她什么？拿那句话问一下自己吧。",
+      "把两个选项各写下一件你喜欢的事。有时写完就清楚了一点。",
+      "可以先试一个最容易改回来的决定，试完再看体感。",
+      "要是看同一个问题看了半小时，先去洗把脸回来再看它。",
+      "昭昭，你可以先说说最舍不得的是哪个选项。",
+      "选了以后还可以给自己留个重新考虑的时间。",
+      "把这事放一晚吧。想法挤在一起的时候，睡醒可能会空一点。",
+      "如果每个人都给了你答案，先找一找你自己的那一个。",
+      "试试具体想一想，选完以后的第一个早晨会是什么样。",
+      "要是想让我听的话，把两种办法都讲一遍。我们从你说话最轻松的地方聊起。"
+    ]
+  },
+  {
+    "id": 11,
+    "label": "紧张",
+    "group": "紧绷",
+    "icon": "✶",
+    "notes": [
+      "可以先练一下开头那句。后面的话等站到那里再说。",
+      "昭昭，紧张就慢一点。开口之前喝口水也很自然。",
+      "走进去之前先找到一个可以把脚稳稳放好的地方。",
+      "如果心跳有点快，试试把吐气放慢一点，觉得舒服就好。",
+      "把最担心的场面写下来，再写一句当时可以用的话。",
+      "出点小岔子也可以接着做。和自己练一句「我们回到刚才那点」。",
+      "把重要的东西提前放到门边。早点给明天的自己留个顺手。",
+      "找几个你熟悉的动作，把此刻交给它们一会儿。",
+      "我给昭昭递个开场前的击掌。你准备好了多少，就带多少出发。",
+      "结束之后记得吃点好吃的。做这件事已经花了你不少心力。"
+    ]
+  },
+  {
+    "id": 12,
+    "label": "累了",
+    "group": "想歇会儿",
+    "icon": "☽",
+    "notes": [
+      "昭昭，鞋一换，今天走过的路就可以先交给拖鞋了。",
+      "晚饭想不动吃什么，就点你最熟悉的那份。把力气攒下来休息。",
+      "把待办放进明天那一页。今天先做最后一件事，盖好被子。",
+      "手机充电的时候，你也找个舒服的位置充会儿电。",
+      "今天做过的事情已经够多了。辛苦啦，纸条可以直接合上。",
+      "水够得着，灯可以关，这一小块地方已经收拾好了。",
+      "想睡懒觉的话，把能晚点看的消息也留给晚一点的自己。",
+      "能坐就先坐。能放下的东西就放到桌上。",
+      "明早可以接着做的那一件，今晚到这里就好。",
+      "盖上小毯子吧。Kk 在纸条里帮你留了个休息位。"
+    ]
+  },
+  {
+    "id": 13,
+    "label": "睡不着",
+    "group": "想歇会儿",
+    "icon": "☾",
+    "notes": [
+      "昭昭，把亮度调暗一点。我把这张写短些。晚安。",
+      "在枕头凉凉的那一面靠一下，先把姿势找舒服。",
+      "脑子里那个还在加班的小人可以下班了。明天再给它派活。",
+      "还没睡着的时候可以听点熟悉的小声音，挑最轻的那种。",
+      "有句话绕来绕去，就写一句记在纸上，供明天的你处理。",
+      "把钟从视线里挪开吧。今晚可以少看几次数字。",
+      "要是房间太闷，稍微透点气，再回来把被子盖好。",
+      "把今天记成很短的一句，然后把句号点上。",
+      "你可以闭着眼睛休息一会儿。想再翻身就再翻一次。",
+      "晚安昭昭。窗外的夜还长，慢慢躺一会儿。"
+    ]
+  },
+  {
+    "id": 14,
+    "label": "平静",
+    "group": "想歇会儿",
+    "icon": "○",
+    "notes": [
+      "难得有空，去窗边看一眼天是什么颜色吧。",
+      "昭昭，我们可以改天散一个没什么目的的步，走累了就坐。",
+      "今天有一口特别好吃的东西，也值得专门记一笔。",
+      "慢慢地把剩下半杯喝完。现在这几分钟你可以只做这个。",
+      "把平时一着急就跳过的那首歌听完。今天让它放到最后。",
+      "你可以空出一小段晚上的时间，想到哪里就走到哪里。",
+      "平平常常也挺好。今天的风刚好，我想把它记下来。",
+      "偶尔找不到要忙的事，就看看手头有什么想玩的。",
+      "给今天留一张普通照片吧。过阵子再看，也许会记起很多。",
+      "昭昭，要是此刻很舒服，就在这个位置再坐一会儿。"
+    ]
+  },
+  {
+    "id": 15,
+    "label": "不知道怎么说",
+    "group": "想歇会儿",
+    "icon": "…",
+    "notes": [
+      "可以随便选个颜色给我。今天是什么颜色就先说到这里。",
+      "如果一开口就打结，发我一个省略号也行。",
+      "想说的事挤在一起时，每件先给它写一个词。",
+      "从今天最想跳过的一秒讲起也行。我先听。",
+      "你可以说「我想让你先听我讲完」。我就少插话。",
+      "有些心情暂时没名字。点一颗星，把它先放这儿。",
+      "可以挑一张图发给我，让它替你讲前半句。",
+      "昭昭，讲到一半想停也可以。喝口水再决定要不要往下说。",
+      "你愿意讲哪一部分就从哪一部分开始。剩下的可以留在口袋里。",
+      "你这会儿想安静的话，我给窗边挪了把椅子。"
+    ]
+  },
+  {
+    "id": 16,
+    "label": "无语",
+    "group": "想歇会儿",
+    "icon": "－",
+    "notes": [
+      "懂了。昭昭今天需要一杯饮料和一个会点头的朋友。",
+      "让我替你很轻地说一句「啊？」。好，我也无语了。",
+      "读完消息想把手机扣过来就扣吧，先让桌面看看。",
+      "这件事可以存下来当下次吃饭时的谈资。今天先把筷子举起来。",
+      "接不住的话就先放在那儿。我给你留个不用硬接的地方。",
+      "给昭昭递上沉默套餐，一杯空气奶茶加一个心领神会的眼神。",
+      "今天的离谱额度已经用完。请给接下来的昭昭安排些顺心事。",
+      "可以从这段剧情里临时退场。回来之前先找点你爱吃的。",
+      "想吐槽的时候叫我。只想发张表情包也非常欢迎。",
+      "有时候最精准的回答就是喝口水，然后换个话题。"
+    ]
+  },
+  {
+    "id": 17,
+    "label": "想找朋友",
+    "group": "想靠近",
+    "icon": "♡",
+    "notes": [
+      "昭昭来找我呀。问一句在干嘛就行，开场白我来接。",
+      "下次见面一起吃顿饭吧。先聊开心的还是先吐槽，你选。",
+      "看到有意思的东西可以丢给我。哪怕一张形状很怪的云。",
+      "这张是朋友抱抱券。改天见面可以拿它提醒我。",
+      "我们也可以各自做事，偶尔给对方发一句刚想起来的话。",
+      "昭昭，今天有一件小事想找人听的话，我愿意听。",
+      "朋友相处的快乐之一是同一句废话能聊出好几个来回。",
+      "忽然想跟你吃饭。选餐厅的时候我出两个主意，你来拍板。",
+      "你要是有个只想让朋友知道的冷笑话，发给我吧，我先笑一下。",
+      "想喝奶茶或想散步时可以来约我。凑到同一天就出门。"
+    ]
+  }
+];
+const categories = [
+  ['全部','✧','#efc0c5'],['亮晶晶','✦','#ffd392'],['低落','☾','#c6bef2'],['紧绷','≋','#f2aa9e'],
+  ['想靠近','♡','#f0a9c5'],['想歇会儿','◌','#afd4c8']
+];
+const $ = id => document.getElementById(id);
+const el = (tag,text,className) => {
+  const node=document.createElement(tag);
+  if(text!=null)node.textContent=text;
+  if(className)node.className=className;
+  return node;
+};
+const button = (text,handler,className='ghost') => {
+  const node=el('button',text,className);
+  node.type='button';
+  node.addEventListener('click',handler);
+  return node;
+};
+const load = (key,fallback) => {try{return JSON.parse(localStorage.getItem(key))??fallback}catch{return fallback}};
+const list = key => {const result=load(key,[]);return Array.isArray(result)?result:[]};
+const favKey='zhaozhao-mood-favorites';
+const journalKey='zhaozhao-mood-v2-journal';
+const starsKey='zhaozhao-mood-v2-stars';
+let favorites=list(favKey).filter(item=>item&&typeof item.text==='string'&&typeof item.id==='string');
+let journal=list(journalKey).filter(item=>item&&typeof item.text==='string'&&moods[item.mood]&&Number.isFinite(item.date));
+let stars=Math.max(0,Number(load(starsKey,0))||0);
+let group='全部';
+let currentMood=0;
+let toastTimer;
+let unlockSound=false;
+let breathTimer;
+let panelKind='';
+let previousFocus;
+const noteCycles=new Map();
+function nextNoteIndex(mood){
+  let cycle=noteCycles.get(mood.id);
+  if(!cycle?.remaining.length){
+    const previous=cycle?.last;
+    const remaining=mood.notes.map((_,index)=>index);
+    for(let i=remaining.length-1;i>0;i--){
+      const j=Math.floor(Math.random()*(i+1));
+      [remaining[i],remaining[j]]=[remaining[j],remaining[i]];
+    }
+    const lastIndex=remaining.length-1;
+    if(lastIndex>0&&remaining[lastIndex]===previous){
+      const i=Math.floor(Math.random()*lastIndex);
+      [remaining[i],remaining[lastIndex]]=[remaining[lastIndex],remaining[i]];
+    }
+    cycle={remaining,last:previous};
+    noteCycles.set(mood.id,cycle);
+  }
+  cycle.last=cycle.remaining.pop();
+  return cycle.last;
+}
+const dialog=$('modal');
+let audioContext;
+
+function notify(message){
+  (dialog.open?dialog:document.body).append($('toast'));
+  $('toast').textContent=message;
+  $('toast').hidden=false;
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(()=>$('toast').hidden=true,2900);
+}
+function persist(key,value){
+  try{localStorage.setItem(key,JSON.stringify(value));return true}
+  catch{return false}
+}
+function saveMessage(key,value,message){
+  notify(persist(key,value)?message:'浏览器无法保存  本次打开期间仍可查看');
+}
+function refreshCount(){$('saved-count').textContent=favorites.length}
+function renderMoods(){
+  const filters=categories.map(([name])=>{
+    const node=button(name,()=>{
+      group=name;
+      renderMoods();
+      [...$('filters').children].find(filter=>filter.textContent===name)?.focus();
+    },'pill');
+    node.setAttribute('aria-pressed',name===group);
+    return node;
+  });
+  $('filters').replaceChildren(...filters);
+  $('mood-grid').replaceChildren(...moods.filter(mood=>group==='全部'||mood.group===group).map(mood=>{
+    const node=button('',()=>draw(mood.id),'mood');
+    node.style.setProperty('--tint',categories.find(([name])=>name===mood.group)[2]);
+    const icon=el('span',mood.icon,'mood-icon');
+    icon.setAttribute('aria-hidden','true');
+    node.append(icon,el('b',mood.label));
+    return node;
+  }));
+}
+function showPanel(kind,title,kicker){
+  if(panelKind==='breath')clearTimeout(breathTimer);
+  panelKind=kind;
+  const content=$('modal-inner');
+  const heading=el('h2',title);
+  heading.id='modal-title';
+  content.className='modal-inner';
+  content.replaceChildren(el('p',kicker,'modal-head'),heading);
+  if(!dialog.open){
+    previousFocus=document.activeElement;
+    dialog.showModal();
+    document.body.style.overflow='hidden';
+  }
+  dialog.scrollTop=0;
+  $('close').focus();
+  return content;
+}
+$('close').onclick=()=>dialog.close();
+dialog.addEventListener('close',()=>{
+  clearTimeout(breathTimer);
+  panelKind='';
+  document.body.style.overflow='';
+  $('toast').hidden=true;
+  document.body.append($('toast'));
+  previousFocus?.focus();
+});
+dialog.addEventListener('click',event=>{
+  if(event.target!==dialog)return;
+  const bounds=dialog.getBoundingClientRect();
+  if(event.clientX<bounds.left||event.clientX>bounds.right||event.clientY<bounds.top||event.clientY>bounds.bottom)dialog.close();
+});
+function chime(notes){
+  if(!unlockSound)return;
+  const AudioEngine=window.AudioContext||window.webkitAudioContext;
+  if(!AudioEngine)return;
+  audioContext??=new AudioEngine();
+  audioContext.resume().catch(()=>{});
+  for(const [index,frequency] of notes.entries()){
+    const time=audioContext.currentTime+index*.09;
+    const tone=audioContext.createOscillator();
+    const volume=audioContext.createGain();
+    tone.frequency.value=frequency;
+    tone.type='sine';
+    volume.gain.setValueAtTime(.0001,time);
+    volume.gain.exponentialRampToValueAtTime(.09,time+.025);
+    volume.gain.exponentialRampToValueAtTime(.0001,time+.38);
+    tone.connect(volume).connect(audioContext.destination);
+    tone.start(time);
+    tone.stop(time+.4);
+  }
+}
+$('sound').onclick=()=>{
+  unlockSound=!unlockSound;
+  $('sound').setAttribute('aria-pressed',unlockSound);
+  $('sound').textContent=unlockSound?'音效开':'音效关';
+  if(unlockSound)chime([523.25,659.25,783.99]);
+  else audioContext?.suspend().catch(()=>{});
+};
+function draw(id){
+  const mood=moods[id];
+  currentMood=id;
+  const index=nextNoteIndex(mood);
+  const note={id:id+'-'+index,mood:mood.label,text:mood.notes[index]};
+  chime([659.25,880]);
+  const inner=showPanel('note','心情 · '+mood.label,'给昭昭的小纸条');
+  const save=button('',()=>{
+    const had=favorites.some(item=>item.id===note.id);
+    favorites=had?favorites.filter(item=>item.id!==note.id):[...favorites,note];
+    refreshCount();
+    updateSave();
+    saveMessage(favKey,favorites,had?'已取消收藏':'这张小纸条收好了');
+  });
+  function updateSave(){
+    const kept=favorites.some(item=>item.id===note.id);
+    save.textContent=kept?'♥ 已收藏':'♡ 收藏纸条';
+    save.setAttribute('aria-pressed',kept);
+  }
+  updateSave();
+  const actions=el('div',null,'modal-actions');
+  const another=button('再拆一张',()=>{draw(id);$('another-note').focus()},'action');
+  another.id='another-note';
+  actions.append(another,save,button('记下心情',showJournal));
+  inner.append(el('div',note.text,'letter'),actions);
+}
+$('random').onclick=()=>{
+  const choices=moods.filter(mood=>group==='全部'||mood.group===group);
+  draw(choices[Math.floor(Math.random()*choices.length)].id);
+};
+$('saved').onclick=()=>{
+  const inner=showPanel('saved','收藏的小纸条','想再看一遍的话');
+  inner.append(el('p',favorites.length?'收藏留在当前浏览器里':'还没有收藏  遇到喜欢的纸条就把它留下吧','muted'));
+  const stack=el('div',null,'stack');
+  for(const note of [...favorites].reverse()){
+    const card=el('article',null,'entry');
+    card.append(el('b','心情 · '+note.mood),el('p',note.text),button('取消收藏',()=>{
+      favorites=favorites.filter(item=>item.id!==note.id);
+      refreshCount();
+      saveMessage(favKey,favorites,'已取消收藏');
+      $('saved').click();
+    }));
+    stack.append(card);
+  }
+  inner.append(stack);
+};
+$('hug').onclick=()=>{
+  const inner=showPanel('hug','给昭昭一个抱抱','抱抱');
+  const exercise=el('div',null,'exercise');
+  const messages=['抱住啦  肩膀可以放松一点了','这个抱抱可以比刚才久一点','再轻轻抱一次  今天辛苦啦','顺便把小毯子也给你'];
+  let count=0;
+  const message=el('p','点一下爱心  我就过来抱抱你','muted');
+  message.setAttribute('aria-live','polite');
+  const orb=button('♡',()=>{
+    orb.classList.remove('pop');
+    void orb.offsetWidth;
+    orb.classList.add('pop');
+    message.textContent=messages[count++%messages.length];
+  },'hug-orb');
+  orb.setAttribute('aria-label','抱一下');
+  exercise.append(orb,message);
+  inner.append(exercise);
+};
+$('breathe').onclick=()=>{
+  const inner=showPanel('breath','一起慢慢呼吸','安静三十秒');
+  const exercise=el('div',null,'exercise');
+  const track=el('div',null,'breath-track');
+  const halo=el('div','准备好了再开始','halo');
+  halo.setAttribute('aria-hidden','true');
+  track.append(halo);
+  const progress=el('p','一共三轮  可以随时停下','muted');
+  progress.setAttribute('aria-live','polite');
+  const actions=el('div',null,'modal-actions');
+  let active=false;
+  const start=button('开始',()=>{
+    if(active){stop('休息一下','已经暂停  想继续时可以再来');return}
+    active=true;
+    start.textContent='停止';
+    step(0);
+  },'action');
+  function stop(label,message){
+    clearTimeout(breathTimer);
+    active=false;
+    track.dataset.phase='';
+    halo.textContent=label;
+    progress.textContent=message;
+    start.textContent='重新开始';
+  }
+  function step(index){
+    if(!dialog.open||panelKind!=='breath')return;
+    if(index===6){stop('完成啦','三轮呼吸结束  在这里多坐一会儿也可以');return}
+    const inhale=index%2===0;
+    track.dataset.phase=inhale?'in':'out';
+    halo.textContent=inhale?'慢慢吸气':'慢慢呼气';
+    progress.textContent='第 '+(Math.floor(index/2)+1)+' / 3 轮 · '+halo.textContent+(inhale?' 4 秒':' 6 秒');
+    breathTimer=setTimeout(()=>step(index+1),inhale?4000:6000);
+  }
+  actions.append(start);
+  exercise.append(track,progress,actions);
+  inner.append(exercise);
+};
+$('release').onclick=()=>{
+  const inner=showPanel('release','放下一件烦恼','只说给自己听');
+  const field=el('label',null,'field');
+  const input=el('textarea',null,'area');
+  input.placeholder='今天心里放不下的是……';
+  input.maxLength=600;
+  field.append(el('span','想放下的话'),input);
+  const status=el('p','这段文字会随窗口关闭清空','muted');
+  status.setAttribute('aria-live','polite');
+  const letGo=button('把它放走',()=>{
+    if(!input.value.trim()){input.focus();return}
+    const draft=input.value;
+    input.value='';
+    letGo.disabled=true;
+    const departing=el('p',draft,'letter released');
+    departing.setAttribute('aria-hidden','true');
+    field.hidden=true;
+    field.after(departing);
+    setTimeout(()=>{
+      departing.remove();
+      field.hidden=false;
+      status.textContent='这件事先放在这里  你可以歇一会儿了';
+    },750);
+  },'action');
+  input.addEventListener('input',()=>{letGo.disabled=!input.value.trim()});
+  letGo.disabled=true;
+  inner.append(field,letGo,status);
+};
+function showJournal(){
+  const inner=showPanel('journal','心情日记','写给以后的昭昭');
+  const form=el('form');
+  const selector=el('select');
+  for(const mood of moods){
+    const option=el('option',mood.label);
+    option.value=mood.id;
+    selector.append(option);
+  }
+  selector.value=currentMood;
+  const level=el('input');
+  level.type='range';
+  level.min=1;
+  level.max=5;
+  level.value=3;
+  const levelLabel=el('span','感受的强度  3 / 5');
+  level.oninput=()=>{levelLabel.textContent='感受的强度  '+level.value+' / 5'};
+  const input=el('textarea',null,'area');
+  input.placeholder='今天想记下些什么';
+  input.maxLength=600;
+  function field(label,control){
+    const item=el('label',null,'field');
+    item.append(typeof label==='string'?el('span',label):label,control);
+    return item;
+  }
+  const save=el('button','保存心情','action');
+  save.type='submit';
+  form.append(field('此刻的心情',selector),field(levelLabel,level),field('给自己留句话（选填）',input),save);
+  const history=el('div',null,'stack');
+  const localNote=el('p','日记留在当前浏览器里','muted');
+  const renderHistory=()=>{
+    history.replaceChildren();
+    if(!journal.length)history.append(el('p','还没有心情记录','muted'));
+    for(const entry of journal){
+      const card=el('article',null,'entry');
+      const time=el('time',new Intl.DateTimeFormat('zh-CN',{dateStyle:'medium',timeStyle:'short'}).format(entry.date));
+      time.dateTime=new Date(entry.date).toISOString();
+      card.append(el('b',moods[entry.mood].label+' · '+entry.level+' / 5'),time);
+      if(entry.text)card.append(el('p',entry.text));
+      card.append(button('删除这条',event=>{
+        const targeted=event.currentTarget;
+        const confirm=button('确认删除',()=>{
+          journal=journal.filter(item=>item!==entry);
+          renderHistory();
+          save.focus();
+          saveMessage(journalKey,journal,'已删除这条记录');
+        });
+        const cancel=button('保留',()=>{confirm.replaceWith(targeted);cancel.remove();targeted.focus()});
+        targeted.replaceWith(confirm,cancel);
+        cancel.focus();
+      }));
+      history.append(card);
+    }
+  };
+  form.onsubmit=event=>{
+    event.preventDefault();
+    currentMood=Number(selector.value);
+    journal.unshift({date:Date.now(),mood:currentMood,level:Number(level.value),text:input.value.trim()});
+    input.value='';
+    renderHistory();
+    saveMessage(journalKey,journal,'今天的心情记好了');
+  };
+  renderHistory();
+  inner.append(localNote,form,el('h3','最近的心情','subhead'),history);
+}
+$('journal').onclick=showJournal;
+renderMoods();
+refreshCount();
+</script>
+<script>
+const canvas=$('sky');
+const ctx=canvas.getContext('2d');
+const motion=matchMedia('(prefers-reduced-motion: reduce)');
+const starMessages=['留一颗给今天努力过的你','这一颗 留给下次一起吃饭','这颗星是给昭昭的小夜灯','偷偷给今天的昭昭一点好运','这点光给你  想发呆的时候拿出来看'];
+let litAt=0;
+let elapsed=0;
+let frame=0;
+let visible=true;
+let seed=381;
+const noise=()=>{seed=(1664525*seed+1013904223)>>>0;return seed/4294967296};
+const skyDust=Array.from({length:195},()=>[noise()*2-1,noise()*2-1,noise(),noise()]);
+const coreDust=Array.from({length:810},()=>[noise()*2-1,noise()*2-1,noise(),noise()]);
+const rings=[
+  {a:1.53,b:.45,tilt:-.33,color:'231,176,146',phase:.1},
+  {a:1.74,b:.66,tilt:-.55,color:'189,170,235',phase:1.6},
+  {a:1.93,b:.53,tilt:.37,color:'217,182,245',phase:3.4}
+];
+const glints=[[-1.57,-.32,9],[1.46,-.78,10],[1.64,.28,5],[-.83,.97,5],[.72,-1.38,6],[-.38,-1.46,4],[1.43,.95,5]];
+function paintSky(time){
+  if(!ctx||!canvas.width||!canvas.height)return;
+  const w=canvas.width,h=canvas.height;
+  const r=Math.min(w,h)*.258;
+  const x=w*.5,y=h*.49;
+  ctx.setTransform(1,0,0,1,0,0);
+  ctx.clearRect(0,0,w,h);
+  ctx.translate(x,y);
+  const glow=ctx.createRadialGradient(0,0,r*.22,0,0,r*2.2);
+  glow.addColorStop(0,'rgba(225,137,153,.42)');
+  glow.addColorStop(.45,'rgba(181,81,120,.18)');
+  glow.addColorStop(1,'rgba(123,61,117,0)');
+  ctx.fillStyle=glow;
+  ctx.fillRect(-x,-y,w,h);
+  for(const [sx,sy,size,phase] of skyDust){
+    const alpha=(.21+size*.55)*(.87+.13*Math.sin(time*.0015+phase*22));
+    ctx.fillStyle='rgba(255,213,184,'+alpha+')';
+    ctx.beginPath();
+    ctx.arc(sx*w*.49,sy*h*.49,(.07+size**3)*r*.012,0,Math.PI*2);
+    ctx.fill();
+  }
+  function ringPath(ring,front){
+    ctx.beginPath();
+    ctx.ellipse(0,0,r*ring.a,r*ring.b,ring.tilt,front?0:Math.PI,front?Math.PI:Math.PI*2);
+    ctx.strokeStyle='rgba('+ring.color+','+(front?.32:.17)+')';
+    ctx.lineWidth=r*.006;
+    ctx.stroke();
+  }
+  for(const ring of rings)ringPath(ring,false);
+  ctx.beginPath();ctx.arc(0,0,r,0,2*Math.PI);
+  const sphere=ctx.createRadialGradient(-r*.42,-r*.5,r*.015,r*.28,r*.22,r*1.3);
+  sphere.addColorStop(0,'#e8ae9c');sphere.addColorStop(.28,'#a96b80');
+  sphere.addColorStop(.55,'#6c425e');sphere.addColorStop(.80,'#36243d');sphere.addColorStop(1,'#211926');
+  ctx.fillStyle=sphere;ctx.fill();
+  ctx.strokeStyle='#f4bcad7d';ctx.lineWidth=r*.008;ctx.stroke();
+  ctx.save();ctx.clip();
+  for(const [sx,sy,size,phase] of coreDust){
+    if(sx*sx+sy*sy>1)continue;
+    const cloud=(Math.sin(sx*8+sy*10+Math.sin(sy*8)*1.55)+1)*.5;
+    const alpha=(.045+cloud*.29)*size;
+    ctx.fillStyle=phase>.17?'rgba(255,208,180,'+alpha+')':'rgba(22,13,35,'+alpha+')';
+    ctx.fillRect(r*sx,r*sy,r*(.005+size**3*.012),r*(.006+size**3*.014));
+  }
+  ctx.lineWidth=r*.007;
+  for(let line=0;line<6;line++){
+    ctx.beginPath();
+    ctx.moveTo(-r,r*(.42+line*.069));
+    ctx.bezierCurveTo(-r*.45,-r*(.25-line*.06),r*.3,-r*(.13-line*.077),r,-r*(.44-line*.065));
+    ctx.strokeStyle='rgba(255,182,178,'+(.032+line*.007)+')';
+    ctx.stroke();
+  }
+  ctx.restore();
+  ctx.save();
+  ctx.translate(0,r*.025);
+  ctx.strokeStyle='#ffd9c4b2';ctx.lineWidth=r*.008;
+  ctx.shadowColor='#ffd1bd';ctx.shadowBlur=r*.12;
+  ctx.beginPath();
+  ctx.moveTo(0,r*.42);
+  ctx.bezierCurveTo(-r*.77,-r*.02,-r*.52,-r*.55,-r*.17,-r*.36);
+  ctx.quadraticCurveTo(-r*.06,-r*.30,0,-r*.19);
+  ctx.quadraticCurveTo(r*.06,-r*.30,r*.17,-r*.36);
+  ctx.bezierCurveTo(r*.52,-r*.55,r*.77,-r*.02,0,r*.42);
+  ctx.stroke();
+  ctx.restore();
+  for(const ring of rings)ringPath(ring,true);
+  function spark(px,py,s,alpha){
+    ctx.fillStyle='rgba(255,218,181,'+alpha+')';
+    ctx.beginPath();
+    ctx.moveTo(px-s,py);ctx.quadraticCurveTo(px,py-s*.21,px,py-s*1.25);
+    ctx.quadraticCurveTo(px+s*.21,py,px+s,py);
+    ctx.quadraticCurveTo(px,py+s*.21,px,py+s*1.25);
+    ctx.quadraticCurveTo(px-s*.21,py,px-s,py);ctx.fill();
+  }
+  for(const [i,[sx,sy,size]] of glints.entries()){
+    spark(sx*r,sy*r,size*r/102,.67+Math.sin(time*.0017+i*.82)*.24);
+  }
+  for(const ring of rings){
+    const angle=ring.phase+time*.00026;
+    const a=ring.a*r*Math.cos(angle),b=ring.b*r*Math.sin(angle);
+    spark(a*Math.cos(ring.tilt)-b*Math.sin(ring.tilt),a*Math.sin(ring.tilt)+b*Math.cos(ring.tilt),r*.035,.95);
+  }
+  for(let i=0;i<Math.min(stars,14);i++){
+    const angle=2.4*i+.08, distance=r*(1.15+(i%5)*.15);
+    spark(Math.cos(angle)*distance,Math.sin(angle)*distance,r*.034,.79);
+  }
+  if(litAt&&time-litAt<1050&&!motion.matches){
+    const amount=Math.max(0,(time-litAt)/1050);
+    for(let i=0;i<18;i++){
+      const angle=i*Math.PI/9+.4;
+      const distance=r*(.4+amount*(.95+(i%3)*.22));
+      spark(Math.cos(angle)*distance,Math.sin(angle)*distance,r*(.031+(i%3)*.012),1-amount);
+    }
+  }
+}
+function loop(now){
+  frame=0;
+  elapsed=now;
+  paintSky(now);
+  if(!motion.matches&&visible&&!document.hidden)frame=requestAnimationFrame(loop);
+}
+function updateAnimation(){
+  if(frame)cancelAnimationFrame(frame);
+  frame=0;
+  if(!motion.matches&&visible&&!document.hidden)frame=requestAnimationFrame(loop);
+  else paintSky(elapsed);
+}
+function measure(){
+  const density=Math.min(window.devicePixelRatio||1,2);
+  const bounds=canvas.getBoundingClientRect();
+  canvas.width=Math.round(bounds.width*density);
+  canvas.height=Math.round(bounds.height*density);
+  paintSky(elapsed);
+}
+$('light').onclick=()=>{
+  chime([783.99,1046.5]);
+  stars++;
+  litAt=performance.now();
+  if(!persist(starsKey,stars))notify('浏览器无法保存  这颗星会亮到这次离开');
+  $('star-caption').textContent=starMessages[(stars-1)%starMessages.length]+' · '+stars+' 颗';
+  paintSky(elapsed);
+};
+if(stars)$('star-caption').textContent='已经点亮了 '+stars+' 颗星';
+new ResizeObserver(measure).observe(canvas);
+new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;updateAnimation()}).observe(canvas);
+document.addEventListener('visibilitychange',updateAnimation);
+motion.addEventListener('change',updateAnimation);
+measure();
+updateAnimation();
+
+</script>
+</body>
+</html>
